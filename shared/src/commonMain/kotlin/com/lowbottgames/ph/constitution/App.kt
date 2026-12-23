@@ -1,49 +1,65 @@
 package com.lowbottgames.ph.constitution
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.lowbottgames.ph.constitution.ui.AppUiState
+import com.lowbottgames.ph.constitution.ui.AppViewModel
+import com.lowbottgames.ph.constitution.ui.MainScreen
+import com.lowbottgames.ph.constitution.ui.theme.ConstitutionTheme
+import org.jetbrains.compose.resources.stringResource
 import philippineconstitution.shared.generated.resources.Res
-import philippineconstitution.shared.generated.resources.compose_multiplatform
+import philippineconstitution.shared.generated.resources.action_retry
+import philippineconstitution.shared.generated.resources.load_error
 
 @Composable
-@Preview
-fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
+fun App(container: AppContainer) {
+    val viewModel = viewModel { AppViewModel(container.constitutionRepository) }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    ConstitutionTheme {
+        Surface(modifier = Modifier.fillMaxSize()) {
+            when (val state = uiState) {
+                AppUiState.Loading -> LoadingContent()
+                AppUiState.Error -> ErrorContent(onRetry = viewModel::load)
+                is AppUiState.Ready -> MainScreen(
+                    constitution = state.constitution,
+                    container = container,
+                )
             }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
-            }
+        }
+    }
+}
+
+@Composable
+private fun LoadingContent() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun ErrorContent(onRetry: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(Res.string.load_error))
+        Button(onClick = onRetry) {
+            Text(stringResource(Res.string.action_retry))
         }
     }
 }

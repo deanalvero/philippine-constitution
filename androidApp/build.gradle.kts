@@ -31,8 +31,8 @@ android {
         applicationId = "com.lowbottgames.ph.constitution"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 7
+        versionName = "2.0"
     }
     packaging {
         resources {

@@ -23,6 +23,7 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.lowbottgames.ph.constitution"
             packageVersion = "1.0.0"
+            modules("java.prefs")
         }
     }
 }
