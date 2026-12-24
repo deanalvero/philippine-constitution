@@ -1,18 +1,35 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM).
+# Philippine Constitution
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Read, search and study the 1987 Constitution of the Philippines on Android, iOS, Web and Desktop.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+**[Open the web app](https://deanalvero.github.io/philippine-constitution/)** · [Google Play](https://play.google.com/store/apps/details?id=com.lowbottgames.ph.constitution)
 
-### Running the apps
+One Kotlin codebase that is built with Kotlin Multiplatform + Compose Multiplatform runs on all four platforms.
+
+## Features
+
+**Read**
+
+- The Preamble and all 18 articles, included in the app
+- Light, dark, sepia and black themes, with adjustable text size, line spacing and font (the web app has no font choice)
+- Collapsible articles, a fast scroller, and your last position remembered
+- A two-pane layout on tablets, foldables and large windows
+
+**Search**
+
+- Search by words, by a "quoted phrase" or by a citation such as `Art. 3 Sec. 1`
+- Ranked results with highlighted snippets, article filters and recent searches
+- Previous and next buttons to move between matches
+
+**Study**
+
+- Bookmarks, highlights in four colors, and notes
+- Copy any text with its citation, or share a section as text or an image where the platform supports it
+- A quiz with more than 200 multiple-choice questions, each linked to the section it comes from
+
+The app has no accounts, ads or analytics. Your bookmarks, highlights and notes are saved on your device.
+
+## Running the apps
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
 
@@ -25,7 +42,7 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
   - JS target (slower, supports older browsers): `./gradlew :webApp:jsBrowserDevelopmentRun`
 - iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
 
-### Running tests
+## Running tests
 
 Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
 
@@ -36,11 +53,6 @@ Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
   - JS target: `./gradlew :shared:jsTest`
 - iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
 
----
+## Notes
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html),
-[Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/),
-[Kotlin/Wasm](https://kotl.in/wasm/)…
-
-We would appreciate your feedback on Compose/Web and Kotlin/Wasm in the public Slack channel [#compose-web](https://slack-chats.kotlinlang.org/c/compose-web).
-If you face any issues, please report them on [YouTrack](https://youtrack.jetbrains.com/newIssue?project=CMP).
+Enjoy!

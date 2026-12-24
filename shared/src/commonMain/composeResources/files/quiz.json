@@ -235,18 +235,6 @@
     "section": 18
   },
   {
-    "question": "What shall the State prohibit, as may be defined by law, to guarantee equal access to opportunities for public service?",
-    "choices": [
-      "Political dynasties",
-      "Political parties",
-      "Party-list groups",
-      "Coalition governments"
-    ],
-    "answer": "Political dynasties",
-    "article": "Article II",
-    "section": 26
-  },
-  {
     "question": "Subject to reasonable conditions prescribed by law, the State adopts a policy of full public disclosure of what?",
     "choices": [
       "All its transactions involving public interest",
@@ -583,18 +571,6 @@
     "section": 1
   },
   {
-    "question": "Who are natural-born citizens?",
-    "choices": [
-      "Citizens from birth who need not perform any act to acquire or perfect their citizenship",
-      "All persons born in the Philippines, whatever the citizenship of their parents may be",
-      "Persons naturalized by a court before they reach the age of majority",
-      "Persons who have lived in the Philippines for at least ten years since their birth"
-    ],
-    "answer": "Citizens from birth who need not perform any act to acquire or perfect their citizenship",
-    "article": "Article IV",
-    "section": 2
-  },
-  {
     "question": "How may Philippine citizenship be lost or reacquired?",
     "choices": [
       "In the manner provided by law",
@@ -773,18 +749,6 @@
     "answer": "Two",
     "article": "Article VI",
     "section": 4
-  },
-  {
-    "question": "Unless otherwise fixed by law, the House of Representatives has not more than how many members?",
-    "choices": [
-      "250",
-      "200",
-      "300",
-      "350"
-    ],
-    "answer": "250",
-    "article": "Article VI",
-    "section": 5
   },
   {
     "question": "What share of the total number of representatives do the party-list representatives constitute?",
@@ -1015,18 +979,6 @@
     "section": 23
   },
   {
-    "question": "Which of these bills must originate exclusively in the House of Representatives?",
-    "choices": [
-      "Appropriation bills",
-      "Bills creating new courts",
-      "Bills on national defense",
-      "Bills on education"
-    ],
-    "answer": "Appropriation bills",
-    "article": "Article VI",
-    "section": 24
-  },
-  {
     "question": "What happens if Congress fails to pass the general appropriations bill by the end of the fiscal year?",
     "choices": [
       "The appropriations law of the preceding year is deemed reenacted",
@@ -1047,18 +999,6 @@
       "Any number"
     ],
     "answer": "One",
-    "article": "Article VI",
-    "section": 26
-  },
-  {
-    "question": "How many readings on separate days must a bill pass before it becomes a law, unless the President certifies its urgency?",
-    "choices": [
-      "Three",
-      "One",
-      "Two",
-      "Four"
-    ],
-    "answer": "Three",
     "article": "Article VI",
     "section": 26
   },
@@ -1203,18 +1143,6 @@
       "July 4"
     ],
     "answer": "June 30",
-    "article": "Article VII",
-    "section": 4
-  },
-  {
-    "question": "May the President run for reelection?",
-    "choices": [
-      "No, the President is not eligible for any reelection",
-      "Yes, but only for one more term of six years",
-      "Yes, but only if Congress gives its consent",
-      "Yes, with no limit on the number of terms"
-    ],
-    "answer": "No, the President is not eligible for any reelection",
     "article": "Article VII",
     "section": 4
   },
@@ -1383,18 +1311,6 @@
       "90"
     ],
     "answer": "30",
-    "article": "Article VII",
-    "section": 18
-  },
-  {
-    "question": "While the writ of habeas corpus is suspended, a person arrested must be released unless judicially charged within how many days?",
-    "choices": [
-      "Three",
-      "One",
-      "Five",
-      "Ten"
-    ],
-    "answer": "Three",
     "article": "Article VII",
     "section": 18
   },
@@ -1639,18 +1555,6 @@
     "section": 15
   },
   {
-    "question": "Which are the three Constitutional Commissions?",
-    "choices": [
-      "The Civil Service Commission, the Commission on Elections, and the Commission on Audit",
-      "The Commission on Elections, the Commission on Human Rights, and the Commission on Audit",
-      "The Civil Service Commission, the Commission on Audit, and the Commission on Appointments",
-      "The Commission on Elections, the Judicial and Bar Council, and the Civil Service Commission"
-    ],
-    "answer": "The Civil Service Commission, the Commission on Elections, and the Commission on Audit",
-    "article": "Article IX-A",
-    "section": 1
-  },
-  {
     "question": "Within how many days from submission must a Constitutional Commission decide a case?",
     "choices": [
       "60",
@@ -1659,18 +1563,6 @@
       "120"
     ],
     "answer": "60",
-    "article": "Article IX-A",
-    "section": 7
-  },
-  {
-    "question": "Within how many days from receipt may a party bring a ruling of a Constitutional Commission to the Supreme Court on certiorari?",
-    "choices": [
-      "30",
-      "10",
-      "60",
-      "90"
-    ],
-    "answer": "30",
     "article": "Article IX-A",
     "section": 7
   },
@@ -1697,18 +1589,6 @@
     "answer": "Seven years without reappointment",
     "article": "Article IX-B",
     "section": 1
-  },
-  {
-    "question": "According to what are appointments in the civil service made, as far as practicable by competitive examination?",
-    "choices": [
-      "Merit and fitness",
-      "Seniority and loyalty",
-      "Party and region",
-      "Age and residence"
-    ],
-    "answer": "Merit and fitness",
-    "article": "Article IX-B",
-    "section": 2
   },
   {
     "question": "For what may an officer or employee of the civil service be removed or suspended?",
@@ -1807,18 +1687,6 @@
     "section": 5
   },
   {
-    "question": "Unless otherwise fixed in special cases, how many days before the election does the election period begin?",
-    "choices": [
-      "90",
-      "30",
-      "45",
-      "120"
-    ],
-    "answer": "90",
-    "article": "Article IX-C",
-    "section": 9
-  },
-  {
     "question": "At no time may all Members of the Commission on Audit belong to the same what?",
     "choices": [
       "Profession",
@@ -1891,30 +1759,6 @@
     "section": 8
   },
   {
-    "question": "What is needed to create, divide, merge, or abolish a province, city, municipality, or barangay, or to substantially alter its boundary?",
-    "choices": [
-      "Approval by a majority of the votes cast in a plebiscite in the units directly affected",
-      "A law approved by two-thirds of all the Members of the Senate",
-      "An executive order issued by the President with the consent of the governor",
-      "A resolution signed by a majority of the Justices of the Supreme Court"
-    ],
-    "answer": "Approval by a majority of the votes cast in a plebiscite in the units directly affected",
-    "article": "Article X",
-    "section": 10
-  },
-  {
-    "question": "Where does the Constitution create autonomous regions?",
-    "choices": [
-      "In Muslim Mindanao and in the Cordilleras",
-      "In Bicol and in Eastern Visayas",
-      "In Ilocos and in Cagayan Valley",
-      "In Metro Manila and in Palawan"
-    ],
-    "answer": "In Muslim Mindanao and in the Cordilleras",
-    "article": "Article X",
-    "section": 15
-  },
-  {
     "question": "Who is responsible for the defense and security of the autonomous regions?",
     "choices": [
       "The National Government",
@@ -1983,18 +1827,6 @@
       "A majority of both Houses of Congress"
     ],
     "answer": "Two-thirds of all the Members of the Senate",
-    "article": "Article XI",
-    "section": 3
-  },
-  {
-    "question": "How many Members of the House must vote to affirm or override a resolution on the Articles of Impeachment?",
-    "choices": [
-      "At least one-third",
-      "At least one-fourth",
-      "At least a majority",
-      "At least two-thirds"
-    ],
-    "answer": "At least one-third",
     "article": "Article XI",
     "section": 3
   },
@@ -2127,18 +1959,6 @@
       "Industrial lands"
     ],
     "answer": "National parks",
-    "article": "Article XII",
-    "section": 3
-  },
-  {
-    "question": "What is the most alienable land of the public domain that a citizen may acquire by purchase, homestead, or grant?",
-    "choices": [
-      "12 hectares",
-      "5 hectares",
-      "24 hectares",
-      "500 hectares"
-    ],
-    "answer": "12 hectares",
     "article": "Article XII",
     "section": 3
   },
@@ -2335,30 +2155,6 @@
     "section": 1
   },
   {
-    "question": "At which levels must the State establish a system of free public education?",
-    "choices": [
-      "Elementary and high school",
-      "Preschool and elementary",
-      "High school and college",
-      "College and graduate school"
-    ],
-    "answer": "Elementary and high school",
-    "article": "Article XIV",
-    "section": 2
-  },
-  {
-    "question": "Which level of education is compulsory for all children of school age?",
-    "choices": [
-      "Elementary",
-      "Preschool",
-      "High school",
-      "College"
-    ],
-    "answer": "Elementary",
-    "article": "Article XIV",
-    "section": 2
-  },
-  {
     "question": "What must all educational institutions include in the curricula?",
     "choices": [
       "The study of the Constitution",
@@ -2369,18 +2165,6 @@
     "answer": "The study of the Constitution",
     "article": "Article XIV",
     "section": 3
-  },
-  {
-    "question": "What is the largest share of the enrollment in any school that a group of aliens may comprise?",
-    "choices": [
-      "One-third",
-      "One-tenth",
-      "One-half",
-      "Two-thirds"
-    ],
-    "answer": "One-third",
-    "article": "Article XIV",
-    "section": 4
   },
   {
     "question": "To what must the State assign the highest budgetary priority?",
@@ -2417,18 +2201,6 @@
     "answer": "Filipino",
     "article": "Article XIV",
     "section": 6
-  },
-  {
-    "question": "What are the official languages for communication and instruction, until otherwise provided by law?",
-    "choices": [
-      "Filipino and English",
-      "Filipino and Spanish",
-      "Tagalog and Cebuano",
-      "English and Arabic"
-    ],
-    "answer": "Filipino and English",
-    "article": "Article XIV",
-    "section": 7
   },
   {
     "question": "Which languages must be promoted on a voluntary and optional basis?",
@@ -2513,18 +2285,6 @@
     "answer": "Red, white, and blue, with a sun and three stars",
     "article": "Article XVI",
     "section": 1
-  },
-  {
-    "question": "What is needed before a law adopting a new national name, anthem, or seal takes effect?",
-    "choices": [
-      "Ratification by the people in a national referendum",
-      "Approval by the Supreme Court sitting en banc",
-      "Approval by two-thirds of all the Members of the Senate",
-      "A proclamation signed by the President and the Cabinet"
-    ],
-    "answer": "Ratification by the people in a national referendum",
-    "article": "Article XVI",
-    "section": 2
   },
   {
     "question": "Without what may the State not be sued?",
@@ -2695,18 +2455,6 @@
     "section": 5
   },
   {
-    "question": "After 1991, under what may foreign military bases, troops, or facilities be allowed in the Philippines?",
-    "choices": [
-      "A treaty duly concurred in by the Senate",
-      "An executive order of the President",
-      "An agreement with a local government",
-      "A ruling of the Supreme Court"
-    ],
-    "answer": "A treaty duly concurred in by the Senate",
-    "article": "Article XVIII",
-    "section": 25
-  },
-  {
     "question": "When did the 1987 Constitution take effect?",
     "choices": [
       "Immediately upon its ratification in a plebiscite",
@@ -2717,16 +2465,5 @@
     "answer": "Immediately upon its ratification in a plebiscite",
     "article": "Article XVIII",
     "section": 27
-  },
-  {
-    "question": "On what date was the 1987 Constitution ratified?",
-    "choices": [
-      "February 2, 1987",
-      "February 25, 1986",
-      "October 15, 1986",
-      "June 12, 1987"
-    ],
-    "answer": "February 2, 1987",
-    "article": "Article XVIII"
   }
 ]
