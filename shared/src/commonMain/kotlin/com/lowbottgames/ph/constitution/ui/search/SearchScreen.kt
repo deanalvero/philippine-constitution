@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -56,9 +57,12 @@ import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.ReadingPreferences
 import com.lowbottgames.ph.constitution.data.RecentSearchesRepository
+import com.lowbottgames.ph.constitution.search.SearchMatcher
 import com.lowbottgames.ph.constitution.ui.components.CenteredMessage
 import com.lowbottgames.ph.constitution.ui.components.ListDetailLayout
 import com.lowbottgames.ph.constitution.ui.components.MatchedText
+import com.lowbottgames.ph.constitution.ui.components.ReaderPane
+import com.lowbottgames.ph.constitution.ui.components.ReaderTargetEffect
 import com.lowbottgames.ph.constitution.ui.components.fillAboveKeyboard
 import com.lowbottgames.ph.constitution.ui.components.isSinglePane
 import com.lowbottgames.ph.constitution.ui.components.rememberListDetailNavigator
@@ -98,10 +102,14 @@ fun SearchScreen(
         SearchViewModel(constitution, recentSearchesRepository, createSavedStateHandle())
     },
 ) {
+    val reader = viewModel.reader
+    val readerListState = rememberLazyListState()
     val navigator = rememberListDetailNavigator()
     val scope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
+
+    ReaderTargetEffect(reader, readerListState)
 
     ListDetailLayout(
         navigator = navigator,
@@ -130,20 +138,23 @@ fun SearchScreen(
             if (itemId == null) {
                 CenteredMessage(stringResource(Res.string.search_select_result))
             } else {
-                key(itemId) {
-                    ArticlePagerPane(
-                        constitution = constitution,
-                        itemId = itemId,
-                        matchIds = uiState?.results.orEmpty().map { it.item.id },
-                        matcher = uiState?.matcher,
-                        preferences = preferences,
-                        study = study,
-                        showBackButton = navigator.isSinglePane,
-                        onBackClick = { scope.launch { navigator.navigateBack() } },
-                        onMatchChange = viewModel::onMatchChange,
-                        onZoom = onZoom,
-                    )
-                }
+                ReaderPane(
+                    reader = reader,
+                    listState = readerListState,
+                    preferences = preferences,
+                    study = study,
+                    showBackButton = navigator.isSinglePane,
+                    onBackClick = { scope.launch { navigator.navigateBack() } },
+                    onZoom = onZoom,
+                    matcher = uiState?.matcher ?: SearchMatcher.None,
+                    bottomBar = {
+                        MatchNavigator(
+                            itemId = itemId,
+                            matchIds = uiState?.results.orEmpty().map { it.item.id },
+                            onMatchChange = viewModel::onMatchChange,
+                        )
+                    },
+                )
             }
         },
     )

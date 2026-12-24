@@ -16,14 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.Passage
 import com.lowbottgames.ph.constitution.data.ReadingPreferences
@@ -33,30 +29,19 @@ import com.lowbottgames.ph.constitution.ui.study.toPassage
 
 val ReadingMaxWidth = 720.dp
 
-data class ParagraphTarget(val sectionId: String, val paragraph: Int)
-
 @Composable
 fun ContentList(
-    items: List<ContentItem>,
+    reader: ReaderState,
+    state: LazyListState,
     preferences: ReadingPreferences,
     study: StudyState,
-    state: LazyListState,
     onZoom: (Float) -> Unit,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues =
-        PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 96.dp),
     matcher: SearchMatcher = SearchMatcher.None,
-    target: ParagraphTarget? = null,
-    articleHeading: @Composable (Article, Modifier) -> Unit = { article, headingModifier ->
-        ArticleHeading(article, preferences, headingModifier)
-    },
 ) {
     val selection = rememberSelectionState()
     val passages by remember(selection) {
         derivedStateOf { selection.selectedTexts.mapNotNull { it.toPassage() } }
-    }
-    var isTargetReached by rememberSaveable(target?.sectionId, target?.paragraph) {
-        mutableStateOf(target == null)
     }
 
     SelectionContainer(state = selection, modifier = modifier.fillMaxSize()) {
@@ -64,15 +49,27 @@ fun ContentList(
             LazyColumn(
                 modifier = Modifier.fillMaxSize().pinchToZoom(onZoom),
                 state = state,
-                contentPadding = contentPadding,
+                contentPadding = PaddingValues(
+                    start = 8.dp,
+                    top = 8.dp,
+                    end = FastScrollerWidth,
+                    bottom = 96.dp,
+                ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                items(items, key = { it.id }, contentType = { it::class }) { item ->
+                items(reader.items, key = { it.id }, contentType = { it::class }) { item ->
                     val itemModifier = Modifier.widthIn(max = ReadingMaxWidth)
                     when (item) {
-                        is ContentItem.ArticleHeader ->
-                            DisableSelection { articleHeading(item.article, itemModifier) }
+                        is ContentItem.ArticleHeader -> DisableSelection {
+                            ArticleHeading(
+                                article = item.article,
+                                preferences = preferences,
+                                isCollapsed = item.article.id in reader.collapsedArticleIds,
+                                onClick = { reader.toggleArticle(item.article.id) },
+                                modifier = itemModifier,
+                            )
+                        }
                         is ContentItem.GroupHeader ->
                             DisableSelection { GroupHeading(item.label, preferences, itemModifier) }
                         is ContentItem.SectionBody -> SectionCard(
@@ -87,9 +84,9 @@ fun ContentList(
                             onAction = { study.perform(it, item) },
                             modifier = itemModifier,
                             matcher = matcher,
-                            focusedParagraph = target?.paragraph
-                                ?.takeIf { !isTargetReached && target.sectionId == item.id },
-                            onParagraphFocused = { isTargetReached = true },
+                            focusedParagraph = reader.focusedParagraph
+                                ?.takeIf { it.sectionId == item.id }?.paragraph,
+                            onParagraphFocused = reader::onParagraphFocused,
                         )
                     }
                 }

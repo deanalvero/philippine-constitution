@@ -27,6 +27,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.lowbottgames.ph.constitution.AppContainer
 import com.lowbottgames.ph.constitution.data.Constitution
+import com.lowbottgames.ph.constitution.ui.quiz.QuizScreen
 import com.lowbottgames.ph.constitution.ui.read.ReadScreen
 import com.lowbottgames.ph.constitution.ui.read.ReadViewModel
 import com.lowbottgames.ph.constitution.ui.saved.SavedEntry
@@ -41,12 +42,14 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import philippineconstitution.shared.generated.resources.Res
+import philippineconstitution.shared.generated.resources.destination_quiz
 import philippineconstitution.shared.generated.resources.destination_read
 import philippineconstitution.shared.generated.resources.destination_saved
 import philippineconstitution.shared.generated.resources.destination_search
 import philippineconstitution.shared.generated.resources.destination_settings
 import philippineconstitution.shared.generated.resources.ic_article
 import philippineconstitution.shared.generated.resources.ic_bookmarks
+import philippineconstitution.shared.generated.resources.ic_quiz
 import philippineconstitution.shared.generated.resources.ic_search
 import philippineconstitution.shared.generated.resources.ic_settings
 
@@ -54,6 +57,7 @@ private enum class Destination(val label: StringResource, val icon: DrawableReso
     Read(Res.string.destination_read, Res.drawable.ic_article),
     Search(Res.string.destination_search, Res.drawable.ic_search),
     Saved(Res.string.destination_saved, Res.drawable.ic_bookmarks),
+    Quiz(Res.string.destination_quiz, Res.drawable.ic_quiz),
     Settings(Res.string.destination_settings, Res.drawable.ic_settings),
 }
 
@@ -75,6 +79,10 @@ fun MainScreen(
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val study = rememberStudyState(studyViewModel, container.shareService, snackbarHostState)
     val onZoom = remember(viewModel) { viewModel::onZoom }
+    val openInReader = { itemId: String, paragraph: Int? ->
+        readViewModel.reader.open(itemId, paragraph)
+        destination = Destination.Read
+    }
 
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
@@ -119,13 +127,16 @@ fun MainScreen(
                         snackbarHostState = snackbarHostState,
                         snackbarScope = scope,
                         onEntryClick = { entry ->
-                            readViewModel.open(
-                                itemId = entry.item.id,
-                                paragraph = (entry as? SavedEntry.HighlightedText)
-                                    ?.highlight?.passage?.paragraph,
+                            openInReader(
+                                entry.item.id,
+                                (entry as? SavedEntry.HighlightedText)?.highlight?.passage?.paragraph,
                             )
-                            destination = Destination.Read
                         },
+                    )
+                    Destination.Quiz -> QuizScreen(
+                        constitution = constitution,
+                        repository = container.quizRepository,
+                        onReadClick = { sectionId -> openInReader(sectionId, null) },
                     )
                     Destination.Settings ->
                         SettingsScreen(container.readingPreferencesRepository, container.appInfo)

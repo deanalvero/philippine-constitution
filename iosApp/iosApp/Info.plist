@@ -6,5 +6,7 @@
 	<string>Philippine Constitution</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Sections that you share as images can be saved to your photo library.</string>
 </dict>
 </plist>

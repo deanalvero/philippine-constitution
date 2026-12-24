@@ -31,19 +31,6 @@ import philippineconstitution.shared.generated.resources.ic_expand_less
 import philippineconstitution.shared.generated.resources.ic_expand_more
 
 @Composable
-fun ArticleHeading(
-    article: Article,
-    preferences: ReadingPreferences,
-    modifier: Modifier = Modifier,
-) {
-    ArticleHeadingText(
-        article = article,
-        preferences = preferences,
-        modifier = modifier.semantics(mergeDescendants = true) { heading() },
-    )
-}
-
-@Composable
 private fun ArticleHeadingText(
     article: Article,
     preferences: ReadingPreferences,
@@ -67,7 +54,7 @@ private fun ArticleHeadingText(
 }
 
 @Composable
-fun CollapsibleArticleHeading(
+fun ArticleHeading(
     article: Article,
     preferences: ReadingPreferences,
     isCollapsed: Boolean,

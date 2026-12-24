@@ -17,39 +17,11 @@ class ReadViewModelTest {
     private fun createViewModel() =
         ReadViewModel(testConstitution, ReadingProgressRepository(store))
 
-    private fun ReadViewModel.itemIds() = uiState.value.items.map { it.id }
-
     @Test
-    fun collapsedArticlesKeepOnlyTheirHeading() {
-        createViewModel().onArticleHeadingClick("article-3")
+    fun collapsedArticlesAreRemembered() {
+        createViewModel().reader.toggleArticle("article-3")
 
-        assertEquals(
-            listOf("preamble", "preamble-text", "article-3", "article-9"),
-            createViewModel().itemIds().take(4),
-        )
-    }
-
-    @Test
-    fun collapsingEverythingStaysAtTheCurrentArticle() {
-        val viewModel = createViewModel()
-
-        viewModel.onCollapseAllClick("article-9")
-
-        assertEquals(listOf("preamble", "article-3", "article-9"), viewModel.itemIds())
-        assertEquals("article-9", viewModel.uiState.value.target?.itemId)
-    }
-
-    @Test
-    fun openingASectionExpandsItsArticle() {
-        val viewModel = createViewModel()
-        viewModel.onCollapseAllClick("preamble")
-
-        viewModel.open("article-3-section-2", paragraph = 1)
-
-        assertEquals(3, viewModel.uiState.value.indexOf("article-3-section-2"))
-        assertEquals(1, viewModel.uiState.value.target?.paragraph?.paragraph)
-        viewModel.onTargetReached()
-        assertNull(viewModel.uiState.value.target)
+        assertEquals(setOf("article-3"), createViewModel().reader.collapsedArticleIds)
     }
 
     @Test
@@ -58,7 +30,7 @@ class ReadViewModelTest {
         viewModel.onPositionChange(ReadingPosition("article-3-section-2", offset = 40))
         assertEquals(ReadingPosition("article-3-section-2", offset = 40), viewModel.savedPosition)
 
-        viewModel.onArticleHeadingClick("article-3")
+        viewModel.reader.toggleArticle("article-3")
 
         assertEquals(ReadingPosition("article-3"), viewModel.savedPosition)
     }

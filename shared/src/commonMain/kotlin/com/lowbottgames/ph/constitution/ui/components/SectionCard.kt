@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -20,7 +18,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -142,16 +139,6 @@ fun SectionCard(
             note?.let { SectionNote(text = it, onClick = { onAction(SectionAction.Note) }) }
         }
     }
-}
-
-@Composable
-private fun Modifier.bringIntoViewOnce(onFinished: () -> Unit): Modifier {
-    val requester = remember { BringIntoViewRequester() }
-    LaunchedEffect(requester) {
-        requester.bringIntoView()
-        onFinished()
-    }
-    return bringIntoViewRequester(requester)
 }
 
 @Composable

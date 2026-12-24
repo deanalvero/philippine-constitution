@@ -22,6 +22,7 @@ import com.lowbottgames.ph.constitution.search.SearchMatcher
 import com.lowbottgames.ph.constitution.search.SearchResults
 import com.lowbottgames.ph.constitution.search.Snippet
 import com.lowbottgames.ph.constitution.search.snippetOf
+import com.lowbottgames.ph.constitution.ui.components.ReaderState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,6 +45,13 @@ data class SearchUiState(
 ) {
     val isFiltered: Boolean
         get() = filters.any { it.isSelected }
+
+    fun firstMatchingParagraph(itemId: String): Int? {
+        val item = results.find { it.item.id == itemId }?.item as? ContentItem.SectionBody
+        return item?.section?.paragraphs
+            ?.indexOfFirst { matcher.ranges(it).isNotEmpty() }
+            ?.takeIf { it >= 0 }
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class, SavedStateHandleSaveableApi::class)
@@ -71,6 +79,8 @@ class SearchViewModel(
     val openedItemId: String?
         get() = openedItem.value
 
+    val reader = ReaderState(constitution)
+
     val recentSearches: StateFlow<List<String>> = recentSearchesRepository.searches
 
     val uiState: StateFlow<SearchUiState?> = combine(
@@ -82,6 +92,10 @@ class SearchViewModel(
         started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
         initialValue = null,
     )
+
+    init {
+        openedItemId?.let { reader.open(it) }
+    }
 
     fun onFilterClick(articleId: String) {
         selectedArticleIds = if (articleId in selectedArticleIds) {
@@ -107,12 +121,13 @@ class SearchViewModel(
     fun onRecentSearchesClear() = recentSearchesRepository.clear()
 
     fun onResultClick(itemId: String) {
-        openedItem.value = itemId
+        onMatchChange(itemId)
         onSearchSubmit()
     }
 
     fun onMatchChange(itemId: String) {
         openedItem.value = itemId
+        reader.open(itemId, paragraph = uiState.value?.firstMatchingParagraph(itemId))
     }
 
     private fun createUiState(results: SearchResults, articleIds: Set<String>): SearchUiState {

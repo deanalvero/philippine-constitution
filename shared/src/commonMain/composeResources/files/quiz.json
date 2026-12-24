@@ -1,0 +1,2732 @@
+[
+  {
+    "question": "According to the Preamble, who ordains and promulgates the Constitution?",
+    "choices": [
+      "The sovereign Filipino people",
+      "The Constitutional Commission",
+      "The Congress of the Philippines",
+      "The President of the Philippines"
+    ],
+    "answer": "The sovereign Filipino people",
+    "article": "Preamble"
+  },
+  {
+    "question": "Whose aid does the Preamble implore?",
+    "choices": [
+      "Almighty God",
+      "Divine Providence",
+      "The United Nations",
+      "The founding fathers"
+    ],
+    "answer": "Almighty God",
+    "article": "Preamble"
+  },
+  {
+    "question": "What kind of society does the Preamble aim to build?",
+    "choices": [
+      "A just and humane society",
+      "A free and wealthy society",
+      "A strong and united society",
+      "A modern and progressive society"
+    ],
+    "answer": "A just and humane society",
+    "article": "Preamble"
+  },
+  {
+    "question": "Besides the Philippine archipelago, the national territory includes all other territories over which the Philippines has what?",
+    "choices": [
+      "Sovereignty or jurisdiction",
+      "Historic right or legal title",
+      "Economic or military control",
+      "Treaty rights or occupation"
+    ],
+    "answer": "Sovereignty or jurisdiction",
+    "article": "Article I"
+  },
+  {
+    "question": "The waters around, between, and connecting the islands of the archipelago form part of what?",
+    "choices": [
+      "The internal waters of the Philippines",
+      "The territorial sea of the Philippines",
+      "The high seas",
+      "The exclusive economic zone"
+    ],
+    "answer": "The internal waters of the Philippines",
+    "article": "Article I"
+  },
+  {
+    "question": "What kind of State is the Philippines?",
+    "choices": [
+      "Democratic and republican",
+      "Federal and parliamentary",
+      "Socialist and secular",
+      "Unitary and monarchical"
+    ],
+    "answer": "Democratic and republican",
+    "article": "Article II",
+    "section": 1
+  },
+  {
+    "question": "Where does sovereignty reside?",
+    "choices": [
+      "In the people",
+      "In the President",
+      "In the Congress",
+      "In the Supreme Court"
+    ],
+    "answer": "In the people",
+    "article": "Article II",
+    "section": 1
+  },
+  {
+    "question": "What does the Philippines renounce as an instrument of national policy?",
+    "choices": [
+      "War",
+      "Trade",
+      "Foreign debt",
+      "Military alliances"
+    ],
+    "answer": "War",
+    "article": "Article II",
+    "section": 2
+  },
+  {
+    "question": "Which principles does the Philippines adopt as part of the law of the land?",
+    "choices": [
+      "The generally accepted principles of international law",
+      "The resolutions of the United Nations Security Council",
+      "The principles of Spanish civil law",
+      "The declarations of the Association of Southeast Asian Nations"
+    ],
+    "answer": "The generally accepted principles of international law",
+    "article": "Article II",
+    "section": 2
+  },
+  {
+    "question": "Which authority is, at all times, supreme over the military?",
+    "choices": [
+      "Civilian authority",
+      "Local authority",
+      "Judicial authority",
+      "Religious authority"
+    ],
+    "answer": "Civilian authority",
+    "article": "Article II",
+    "section": 3
+  },
+  {
+    "question": "Which institution is called the protector of the people and the State?",
+    "choices": [
+      "The Armed Forces of the Philippines",
+      "The Philippine National Police",
+      "The Supreme Court",
+      "The Commission on Human Rights"
+    ],
+    "answer": "The Armed Forces of the Philippines",
+    "article": "Article II",
+    "section": 3
+  },
+  {
+    "question": "What is the prime duty of the Government?",
+    "choices": [
+      "To serve and protect the people",
+      "To collect taxes",
+      "To expand the national territory",
+      "To promote foreign trade"
+    ],
+    "answer": "To serve and protect the people",
+    "article": "Article II",
+    "section": 4
+  },
+  {
+    "question": "Which separation does the Constitution declare inviolable?",
+    "choices": [
+      "The separation of Church and State",
+      "The separation of national and local government",
+      "The separation of the military and the police",
+      "The separation of the Senate and the House"
+    ],
+    "answer": "The separation of Church and State",
+    "article": "Article II",
+    "section": 6
+  },
+  {
+    "question": "What kind of foreign policy must the State pursue?",
+    "choices": [
+      "An independent foreign policy",
+      "A neutral foreign policy",
+      "A regional foreign policy",
+      "An isolationist foreign policy"
+    ],
+    "answer": "An independent foreign policy",
+    "article": "Article II",
+    "section": 7
+  },
+  {
+    "question": "Consistent with the national interest, the State adopts a policy of freedom from what in its territory?",
+    "choices": [
+      "Nuclear weapons",
+      "Foreign investment",
+      "Foreign tourists",
+      "Imported goods"
+    ],
+    "answer": "Nuclear weapons",
+    "article": "Article II",
+    "section": 8
+  },
+  {
+    "question": "The State values the dignity of every human person and guarantees full respect for what?",
+    "choices": [
+      "Human rights",
+      "Property rights",
+      "Party loyalty",
+      "Social status"
+    ],
+    "answer": "Human rights",
+    "article": "Article II",
+    "section": 11
+  },
+  {
+    "question": "From what point does the State equally protect the life of the unborn?",
+    "choices": [
+      "From conception",
+      "From birth",
+      "From the third month of pregnancy",
+      "From the sixth month of pregnancy"
+    ],
+    "answer": "From conception",
+    "article": "Article II",
+    "section": 12
+  },
+  {
+    "question": "Whose vital role in nation-building does the State recognize, promoting their physical, moral, spiritual, intellectual, and social well-being?",
+    "choices": [
+      "The youth",
+      "The clergy",
+      "The military",
+      "The elderly"
+    ],
+    "answer": "The youth",
+    "article": "Article II",
+    "section": 13
+  },
+  {
+    "question": "What kind of ecology does the State protect as a right of the people?",
+    "choices": [
+      "A balanced and healthful ecology",
+      "A rich and productive ecology",
+      "A clean and profitable ecology",
+      "A wild and untouched ecology"
+    ],
+    "answer": "A balanced and healthful ecology",
+    "article": "Article II",
+    "section": 16
+  },
+  {
+    "question": "What does the State affirm as a primary social economic force?",
+    "choices": [
+      "Labor",
+      "Capital",
+      "Agriculture",
+      "Tourism"
+    ],
+    "answer": "Labor",
+    "article": "Article II",
+    "section": 18
+  },
+  {
+    "question": "What shall the State prohibit, as may be defined by law, to guarantee equal access to opportunities for public service?",
+    "choices": [
+      "Political dynasties",
+      "Political parties",
+      "Party-list groups",
+      "Coalition governments"
+    ],
+    "answer": "Political dynasties",
+    "article": "Article II",
+    "section": 26
+  },
+  {
+    "question": "Subject to reasonable conditions prescribed by law, the State adopts a policy of full public disclosure of what?",
+    "choices": [
+      "All its transactions involving public interest",
+      "All its military and intelligence operations",
+      "All private contracts between its citizens",
+      "All deliberations of its courts and tribunals"
+    ],
+    "answer": "All its transactions involving public interest",
+    "article": "Article II",
+    "section": 28
+  },
+  {
+    "question": "Without what may no person be deprived of life, liberty, or property?",
+    "choices": [
+      "Due process of law",
+      "A vote of Congress",
+      "A presidential order",
+      "The consent of a relative"
+    ],
+    "answer": "Due process of law",
+    "article": "Article III",
+    "section": 1
+  },
+  {
+    "question": "Under the first section of the Bill of Rights, what may no person be denied?",
+    "choices": [
+      "The equal protection of the laws",
+      "The free use of public lands",
+      "An appointment to public office",
+      "A share in the national budget"
+    ],
+    "answer": "The equal protection of the laws",
+    "article": "Article III",
+    "section": 1
+  },
+  {
+    "question": "Who must personally determine probable cause before a search warrant or a warrant of arrest is issued?",
+    "choices": [
+      "A judge",
+      "A prosecutor",
+      "The chief of police",
+      "The Secretary of Justice"
+    ],
+    "answer": "A judge",
+    "article": "Article III",
+    "section": 2
+  },
+  {
+    "question": "Aside from a lawful court order, when may the privacy of communication and correspondence be breached, as prescribed by law?",
+    "choices": [
+      "When public safety or order requires it",
+      "When an employer asks for it",
+      "When the message is sent abroad",
+      "When the message is about politics"
+    ],
+    "answer": "When public safety or order requires it",
+    "article": "Article III",
+    "section": 3
+  },
+  {
+    "question": "What is the effect of obtaining evidence through an unreasonable search or a breach of private communication?",
+    "choices": [
+      "The evidence is inadmissible for any purpose in any proceeding",
+      "The evidence is admissible if it is relevant",
+      "The evidence is admissible only in criminal cases",
+      "The evidence must be returned within 30 days"
+    ],
+    "answer": "The evidence is inadmissible for any purpose in any proceeding",
+    "article": "Article III",
+    "section": 3
+  },
+  {
+    "question": "For what may the people peaceably assemble and petition the government?",
+    "choices": [
+      "A redress of grievances",
+      "A refund of all taxes",
+      "An appointment to office",
+      "A title to public land"
+    ],
+    "answer": "A redress of grievances",
+    "article": "Article III",
+    "section": 4
+  },
+  {
+    "question": "What may never be required for the exercise of civil or political rights?",
+    "choices": [
+      "A religious test",
+      "Citizenship",
+      "An oath of allegiance",
+      "A minimum age"
+    ],
+    "answer": "A religious test",
+    "article": "Article III",
+    "section": 5
+  },
+  {
+    "question": "The right to travel may be impaired, as provided by law, only in the interest of what?",
+    "choices": [
+      "National security, public safety, or public health",
+      "Economic growth, tourism, or trade",
+      "Public morals, good taste, or decency",
+      "Party unity, morale, or discipline"
+    ],
+    "answer": "National security, public safety, or public health",
+    "article": "Article III",
+    "section": 6
+  },
+  {
+    "question": "Which right does Article III, Section 7 recognize?",
+    "choices": [
+      "The right of the people to information on matters of public concern",
+      "The right of officials to keep public records secret",
+      "The right of the press to free printing",
+      "The right of courts to destroy old records"
+    ],
+    "answer": "The right of the people to information on matters of public concern",
+    "article": "Article III",
+    "section": 7
+  },
+  {
+    "question": "Who has the right to form unions, associations, or societies for purposes not contrary to law?",
+    "choices": [
+      "The people, including those employed in the public and private sectors",
+      "Employees of private companies, but not government employees",
+      "Government employees, but not employees of private companies",
+      "Licensed professionals who have been registered with a court"
+    ],
+    "answer": "The people, including those employed in the public and private sectors",
+    "article": "Article III",
+    "section": 8
+  },
+  {
+    "question": "What must be given when private property is taken for public use?",
+    "choices": [
+      "Just compensation",
+      "A nominal fee",
+      "A tax exemption",
+      "Twice its market value"
+    ],
+    "answer": "Just compensation",
+    "article": "Article III",
+    "section": 9
+  },
+  {
+    "question": "What may no law impair?",
+    "choices": [
+      "The obligation of contracts",
+      "The price of goods",
+      "The franchise of public utilities",
+      "The budget of agencies"
+    ],
+    "answer": "The obligation of contracts",
+    "article": "Article III",
+    "section": 10
+  },
+  {
+    "question": "Free access to the courts and adequate legal assistance shall not be denied to any person by reason of what?",
+    "choices": [
+      "Poverty",
+      "Age",
+      "Religion",
+      "Nationality"
+    ],
+    "answer": "Poverty",
+    "article": "Article III",
+    "section": 11
+  },
+  {
+    "question": "Besides the right to remain silent, what right does a person under investigation for an offense have?",
+    "choices": [
+      "To have competent and independent counsel, preferably of his own choice",
+      "To be tried within 24 hours by a judge of his own choice",
+      "To speak privately with the prosecutor before any question is asked",
+      "To choose the officer who will conduct the investigation"
+    ],
+    "answer": "To have competent and independent counsel, preferably of his own choice",
+    "article": "Article III",
+    "section": 12
+  },
+  {
+    "question": "How may a person under investigation waive the rights to silence and to counsel?",
+    "choices": [
+      "In writing and in the presence of counsel",
+      "Orally before the arresting officer",
+      "By answering the first question",
+      "Through a relative who signs for him"
+    ],
+    "answer": "In writing and in the presence of counsel",
+    "article": "Article III",
+    "section": 12
+  },
+  {
+    "question": "Who may be denied bail before conviction?",
+    "choices": [
+      "Those charged with offenses punishable by reclusion perpetua when evidence of guilt is strong",
+      "Those charged with any offense for the second time, whatever the evidence is",
+      "Those arrested without a warrant, until a judge has personally examined them",
+      "Those charged with offenses punishable by a fine when they are unable to pay it"
+    ],
+    "answer": "Those charged with offenses punishable by reclusion perpetua when evidence of guilt is strong",
+    "article": "Article III",
+    "section": 13
+  },
+  {
+    "question": "Until when is the accused in a criminal prosecution presumed innocent?",
+    "choices": [
+      "Until the contrary is proved",
+      "Until arraignment",
+      "Until a warrant is issued",
+      "Until the complaint is filed"
+    ],
+    "answer": "Until the contrary is proved",
+    "article": "Article III",
+    "section": 14
+  },
+  {
+    "question": "After arraignment, when may trial proceed without the accused?",
+    "choices": [
+      "When he was duly notified and his failure to appear is unjustifiable",
+      "When his lawyer is also absent from the hearing without any reason",
+      "When the victim and the prosecutor both ask the court for it",
+      "When he has posted bail and his lawyer agrees to it"
+    ],
+    "answer": "When he was duly notified and his failure to appear is unjustifiable",
+    "article": "Article III",
+    "section": 14
+  },
+  {
+    "question": "When may the privilege of the writ of habeas corpus be suspended?",
+    "choices": [
+      "In cases of invasion or rebellion when the public safety requires it",
+      "In cases of economic crisis when the national budget requires it",
+      "In cases of typhoon or earthquake when a governor requests it",
+      "In cases of strikes or protests when Congress is in recess"
+    ],
+    "answer": "In cases of invasion or rebellion when the public safety requires it",
+    "article": "Article III",
+    "section": 15
+  },
+  {
+    "question": "Before which bodies do all persons have the right to a speedy disposition of their cases?",
+    "choices": [
+      "All judicial, quasi-judicial, or administrative bodies",
+      "The Supreme Court and the Court of Appeals only",
+      "Trial courts that hear criminal cases only",
+      "Military tribunals and special courts only"
+    ],
+    "answer": "All judicial, quasi-judicial, or administrative bodies",
+    "article": "Article III",
+    "section": 16
+  },
+  {
+    "question": "What may no person be compelled to be?",
+    "choices": [
+      "A witness against himself",
+      "A taxpayer",
+      "A witness for another person",
+      "A party to a civil case"
+    ],
+    "answer": "A witness against himself",
+    "article": "Article III",
+    "section": 17
+  },
+  {
+    "question": "Involuntary servitude is allowed only as what?",
+    "choices": [
+      "A punishment for a crime of which the person has been duly convicted",
+      "A way to pay off a private debt that is long overdue",
+      "A condition of employment agreed upon in writing",
+      "A substitute for the payment of taxes or fees"
+    ],
+    "answer": "A punishment for a crime of which the person has been duly convicted",
+    "article": "Article III",
+    "section": 18
+  },
+  {
+    "question": "For what may Congress provide for the death penalty?",
+    "choices": [
+      "Compelling reasons involving heinous crimes",
+      "Any crime punishable by imprisonment",
+      "Political offenses",
+      "Repeated non-payment of taxes"
+    ],
+    "answer": "Compelling reasons involving heinous crimes",
+    "article": "Article III",
+    "section": 19
+  },
+  {
+    "question": "For which of these may no person be imprisoned?",
+    "choices": [
+      "Debt",
+      "Perjury",
+      "Contempt of court",
+      "Bribery"
+    ],
+    "answer": "Debt",
+    "article": "Article III",
+    "section": 20
+  },
+  {
+    "question": "Which protection does Article III, Section 21 give?",
+    "choices": [
+      "No person shall be twice put in jeopardy of punishment for the same offense",
+      "No person shall be detained solely by reason of his political beliefs",
+      "No ex post facto law shall be enacted",
+      "Excessive fines shall not be imposed"
+    ],
+    "answer": "No person shall be twice put in jeopardy of punishment for the same offense",
+    "article": "Article III",
+    "section": 21
+  },
+  {
+    "question": "Which laws may never be enacted?",
+    "choices": [
+      "Ex post facto laws and bills of attainder",
+      "Tax laws and tariffs on imported goods",
+      "Laws that create new provinces or cities",
+      "Appropriation laws and supplemental budgets"
+    ],
+    "answer": "Ex post facto laws and bills of attainder",
+    "article": "Article III",
+    "section": 22
+  },
+  {
+    "question": "What must those born before January 17, 1973, of Filipino mothers do upon reaching the age of majority to be citizens?",
+    "choices": [
+      "Elect Philippine citizenship",
+      "Renounce all foreign property",
+      "Marry a Filipino citizen",
+      "Serve in the armed forces"
+    ],
+    "answer": "Elect Philippine citizenship",
+    "article": "Article IV",
+    "section": 1
+  },
+  {
+    "question": "Who are natural-born citizens?",
+    "choices": [
+      "Citizens from birth who need not perform any act to acquire or perfect their citizenship",
+      "All persons born in the Philippines, whatever the citizenship of their parents may be",
+      "Persons naturalized by a court before they reach the age of majority",
+      "Persons who have lived in the Philippines for at least ten years since their birth"
+    ],
+    "answer": "Citizens from birth who need not perform any act to acquire or perfect their citizenship",
+    "article": "Article IV",
+    "section": 2
+  },
+  {
+    "question": "How may Philippine citizenship be lost or reacquired?",
+    "choices": [
+      "In the manner provided by law",
+      "Only by presidential decree",
+      "Only by order of the Supreme Court",
+      "Only by plebiscite"
+    ],
+    "answer": "In the manner provided by law",
+    "article": "Article IV",
+    "section": 3
+  },
+  {
+    "question": "What happens to the citizenship of Filipinos who marry aliens?",
+    "choices": [
+      "They retain it, unless by their act or omission they are deemed to have renounced it",
+      "They lose it on the day of the wedding, unless the spouse becomes a Filipino",
+      "They retain it only while they live in the Philippines with their families",
+      "They lose it for five years, after which they may apply for it again"
+    ],
+    "answer": "They retain it, unless by their act or omission they are deemed to have renounced it",
+    "article": "Article IV",
+    "section": 4
+  },
+  {
+    "question": "How does the Constitution describe dual allegiance of citizens?",
+    "choices": [
+      "Inimical to the national interest",
+      "A right of every citizen",
+      "A privilege of natural-born citizens",
+      "Allowed only for overseas workers"
+    ],
+    "answer": "Inimical to the national interest",
+    "article": "Article IV",
+    "section": 5
+  },
+  {
+    "question": "What is the minimum age for voting?",
+    "choices": [
+      "18 years",
+      "16 years",
+      "21 years",
+      "25 years"
+    ],
+    "answer": "18 years",
+    "article": "Article V",
+    "section": 1
+  },
+  {
+    "question": "For how long must a voter have resided in the Philippines before the election?",
+    "choices": [
+      "At least one year",
+      "At least one month",
+      "At least two years",
+      "At least five years"
+    ],
+    "answer": "At least one year",
+    "article": "Article V",
+    "section": 1
+  },
+  {
+    "question": "For how long must a voter have resided in the place where he proposes to vote?",
+    "choices": [
+      "At least six months",
+      "At least two weeks",
+      "At least two years",
+      "At least three years"
+    ],
+    "answer": "At least six months",
+    "article": "Article V",
+    "section": 1
+  },
+  {
+    "question": "Which of these may not be required of voters?",
+    "choices": [
+      "Literacy",
+      "Citizenship",
+      "Residence",
+      "A minimum age"
+    ],
+    "answer": "Literacy",
+    "article": "Article V",
+    "section": 1
+  },
+  {
+    "question": "Besides securing the secrecy and sanctity of the ballot, for what must Congress provide a system?",
+    "choices": [
+      "Absentee voting by qualified Filipinos abroad",
+      "Proxy voting by relatives of overseas workers",
+      "Online voting by all residents of the country",
+      "Compulsory voting by all citizens of legal age"
+    ],
+    "answer": "Absentee voting by qualified Filipinos abroad",
+    "article": "Article V",
+    "section": 2
+  },
+  {
+    "question": "Where is legislative power vested, except to the extent reserved to the people?",
+    "choices": [
+      "In the Congress of the Philippines",
+      "In the President of the Philippines",
+      "In the Cabinet of the President",
+      "In the Supreme Court and lower courts"
+    ],
+    "answer": "In the Congress of the Philippines",
+    "article": "Article VI",
+    "section": 1
+  },
+  {
+    "question": "How many Senators are there?",
+    "choices": [
+      "24",
+      "12",
+      "20",
+      "36"
+    ],
+    "answer": "24",
+    "article": "Article VI",
+    "section": 2
+  },
+  {
+    "question": "How are Senators elected?",
+    "choices": [
+      "At large by the qualified voters of the Philippines",
+      "By legislative district",
+      "By region",
+      "By the members of the House of Representatives"
+    ],
+    "answer": "At large by the qualified voters of the Philippines",
+    "article": "Article VI",
+    "section": 2
+  },
+  {
+    "question": "How old must a Senator be on the day of the election?",
+    "choices": [
+      "At least 35 years",
+      "At least 25 years",
+      "At least 30 years",
+      "At least 40 years"
+    ],
+    "answer": "At least 35 years",
+    "article": "Article VI",
+    "section": 3
+  },
+  {
+    "question": "For how long must a candidate for Senator have been a resident of the Philippines immediately before the election?",
+    "choices": [
+      "Not less than two years",
+      "Not less than one year",
+      "Not less than five years",
+      "Not less than ten years"
+    ],
+    "answer": "Not less than two years",
+    "article": "Article VI",
+    "section": 3
+  },
+  {
+    "question": "How long is the term of office of a Senator?",
+    "choices": [
+      "Six years",
+      "Three years",
+      "Four years",
+      "Five years"
+    ],
+    "answer": "Six years",
+    "article": "Article VI",
+    "section": 4
+  },
+  {
+    "question": "For how many consecutive terms may a Senator serve?",
+    "choices": [
+      "Two",
+      "One",
+      "Three",
+      "Any number"
+    ],
+    "answer": "Two",
+    "article": "Article VI",
+    "section": 4
+  },
+  {
+    "question": "Unless otherwise fixed by law, the House of Representatives has not more than how many members?",
+    "choices": [
+      "250",
+      "200",
+      "300",
+      "350"
+    ],
+    "answer": "250",
+    "article": "Article VI",
+    "section": 5
+  },
+  {
+    "question": "What share of the total number of representatives do the party-list representatives constitute?",
+    "choices": [
+      "20 percent",
+      "10 percent",
+      "25 percent",
+      "50 percent"
+    ],
+    "answer": "20 percent",
+    "article": "Article VI",
+    "section": 5
+  },
+  {
+    "question": "Each city with a population of at least how many is entitled to at least one representative?",
+    "choices": [
+      "250,000",
+      "100,000",
+      "150,000",
+      "500,000"
+    ],
+    "answer": "250,000",
+    "article": "Article VI",
+    "section": 5
+  },
+  {
+    "question": "How old must a Member of the House of Representatives be on the day of the election?",
+    "choices": [
+      "At least 25 years",
+      "At least 21 years",
+      "At least 30 years",
+      "At least 35 years"
+    ],
+    "answer": "At least 25 years",
+    "article": "Article VI",
+    "section": 6
+  },
+  {
+    "question": "How long is the term of a Member of the House of Representatives?",
+    "choices": [
+      "Three years",
+      "Two years",
+      "Four years",
+      "Six years"
+    ],
+    "answer": "Three years",
+    "article": "Article VI",
+    "section": 7
+  },
+  {
+    "question": "For how many consecutive terms may a Member of the House of Representatives serve?",
+    "choices": [
+      "Three",
+      "One",
+      "Two",
+      "Four"
+    ],
+    "answer": "Three",
+    "article": "Article VI",
+    "section": 7
+  },
+  {
+    "question": "Unless otherwise provided by law, when is the regular election of Senators and Representatives held?",
+    "choices": [
+      "On the second Monday of May",
+      "On the first Monday of May",
+      "On the second Tuesday of November",
+      "On the last Monday of October"
+    ],
+    "answer": "On the second Monday of May",
+    "article": "Article VI",
+    "section": 8
+  },
+  {
+    "question": "When may an increase in the salaries of Senators and Representatives take effect?",
+    "choices": [
+      "After the full term of all the Members who approved it has expired",
+      "Immediately after both Houses of Congress have approved it",
+      "At the start of the fiscal year that follows its approval",
+      "After the President has certified that funds are available"
+    ],
+    "answer": "After the full term of all the Members who approved it has expired",
+    "article": "Article VI",
+    "section": 10
+  },
+  {
+    "question": "While Congress is in session, its Members are privileged from arrest for offenses punishable by not more than how many years of imprisonment?",
+    "choices": [
+      "Six",
+      "One",
+      "Three",
+      "Twelve"
+    ],
+    "answer": "Six",
+    "article": "Article VI",
+    "section": 11
+  },
+  {
+    "question": "When does Congress convene for its regular session each year, unless a different date is fixed by law?",
+    "choices": [
+      "On the fourth Monday of July",
+      "On the first Monday of January",
+      "On the second Monday of May",
+      "On the first Monday of June"
+    ],
+    "answer": "On the fourth Monday of July",
+    "article": "Article VI",
+    "section": 15
+  },
+  {
+    "question": "What makes up a quorum in each House of Congress?",
+    "choices": [
+      "A majority of its Members",
+      "One-third of its Members",
+      "Two-thirds of its Members",
+      "Three-fourths of its Members"
+    ],
+    "answer": "A majority of its Members",
+    "article": "Article VI",
+    "section": 16
+  },
+  {
+    "question": "What vote does a House of Congress need to suspend or expel one of its Members?",
+    "choices": [
+      "Two-thirds of all its Members",
+      "A majority of all its Members",
+      "One-third of all its Members",
+      "Three-fourths of all its Members"
+    ],
+    "answer": "Two-thirds of all its Members",
+    "article": "Article VI",
+    "section": 16
+  },
+  {
+    "question": "A penalty of suspension imposed by a House on its Member may not exceed how many days?",
+    "choices": [
+      "60",
+      "30",
+      "90",
+      "180"
+    ],
+    "answer": "60",
+    "article": "Article VI",
+    "section": 16
+  },
+  {
+    "question": "During sessions, neither House may adjourn for more than how many days without the consent of the other?",
+    "choices": [
+      "Three",
+      "Five",
+      "Seven",
+      "Ten"
+    ],
+    "answer": "Three",
+    "article": "Article VI",
+    "section": 16
+  },
+  {
+    "question": "How many Members does each Electoral Tribunal have?",
+    "choices": [
+      "Nine",
+      "Seven",
+      "Twelve",
+      "Fifteen"
+    ],
+    "answer": "Nine",
+    "article": "Article VI",
+    "section": 17
+  },
+  {
+    "question": "How many Members of each Electoral Tribunal are Justices of the Supreme Court?",
+    "choices": [
+      "Three",
+      "One",
+      "Two",
+      "Five"
+    ],
+    "answer": "Three",
+    "article": "Article VI",
+    "section": 17
+  },
+  {
+    "question": "Who is the ex officio Chairman of the Commission on Appointments?",
+    "choices": [
+      "The President of the Senate",
+      "The Speaker of the House of Representatives",
+      "The Vice-President",
+      "The Chief Justice"
+    ],
+    "answer": "The President of the Senate",
+    "article": "Article VI",
+    "section": 18
+  },
+  {
+    "question": "Within how many session days must the Commission on Appointments act on the appointments submitted to it?",
+    "choices": [
+      "30",
+      "10",
+      "60",
+      "90"
+    ],
+    "answer": "30",
+    "article": "Article VI",
+    "section": 18
+  },
+  {
+    "question": "At least how many days before a department head appears in the question hour must written questions be submitted?",
+    "choices": [
+      "Three",
+      "One",
+      "Five",
+      "Ten"
+    ],
+    "answer": "Three",
+    "article": "Article VI",
+    "section": 22
+  },
+  {
+    "question": "What vote does Congress need to declare the existence of a state of war?",
+    "choices": [
+      "Two-thirds of both Houses in joint session, voting separately",
+      "A majority of both Houses in joint session, voting jointly",
+      "Three-fourths of the Senate alone",
+      "A majority of the House of Representatives alone"
+    ],
+    "answer": "Two-thirds of both Houses in joint session, voting separately",
+    "article": "Article VI",
+    "section": 23
+  },
+  {
+    "question": "Which of these bills must originate exclusively in the House of Representatives?",
+    "choices": [
+      "Appropriation bills",
+      "Bills creating new courts",
+      "Bills on national defense",
+      "Bills on education"
+    ],
+    "answer": "Appropriation bills",
+    "article": "Article VI",
+    "section": 24
+  },
+  {
+    "question": "What happens if Congress fails to pass the general appropriations bill by the end of the fiscal year?",
+    "choices": [
+      "The appropriations law of the preceding year is deemed reenacted",
+      "All government spending stops until a new budget is passed",
+      "The President issues a new budget through an executive order",
+      "The Supreme Court approves a temporary budget for the year"
+    ],
+    "answer": "The appropriations law of the preceding year is deemed reenacted",
+    "article": "Article VI",
+    "section": 25
+  },
+  {
+    "question": "How many subjects may a bill passed by Congress embrace?",
+    "choices": [
+      "One",
+      "Two",
+      "Three",
+      "Any number"
+    ],
+    "answer": "One",
+    "article": "Article VI",
+    "section": 26
+  },
+  {
+    "question": "How many readings on separate days must a bill pass before it becomes a law, unless the President certifies its urgency?",
+    "choices": [
+      "Three",
+      "One",
+      "Two",
+      "Four"
+    ],
+    "answer": "Three",
+    "article": "Article VI",
+    "section": 26
+  },
+  {
+    "question": "What vote of all the Members of each House is needed for a vetoed bill to become a law?",
+    "choices": [
+      "Two-thirds",
+      "A majority",
+      "Three-fourths",
+      "Four-fifths"
+    ],
+    "answer": "Two-thirds",
+    "article": "Article VI",
+    "section": 27
+  },
+  {
+    "question": "Within how many days after receiving a bill must the President communicate a veto, or the bill becomes a law?",
+    "choices": [
+      "30",
+      "10",
+      "15",
+      "60"
+    ],
+    "answer": "30",
+    "article": "Article VI",
+    "section": 27
+  },
+  {
+    "question": "What system of taxation must Congress evolve?",
+    "choices": [
+      "Progressive",
+      "Regressive",
+      "Voluntary",
+      "Temporary"
+    ],
+    "answer": "Progressive",
+    "article": "Article VI",
+    "section": 28
+  },
+  {
+    "question": "A law granting a tax exemption needs the concurrence of how many Members of Congress?",
+    "choices": [
+      "A majority of all the Members",
+      "One-third of all the Members",
+      "Two-thirds of all the Members",
+      "Three-fourths of all the Members"
+    ],
+    "answer": "A majority of all the Members",
+    "article": "Article VI",
+    "section": 28
+  },
+  {
+    "question": "What is needed before money may be paid out of the Treasury?",
+    "choices": [
+      "An appropriation made by law",
+      "A presidential memorandum",
+      "A resolution of the Commission on Audit",
+      "A ruling of the Supreme Court"
+    ],
+    "answer": "An appropriation made by law",
+    "article": "Article VI",
+    "section": 29
+  },
+  {
+    "question": "Which title may no law grant?",
+    "choices": [
+      "A title of royalty or nobility",
+      "A title to agricultural land",
+      "A title of honorary citizenship",
+      "A title to intellectual property"
+    ],
+    "answer": "A title of royalty or nobility",
+    "article": "Article VI",
+    "section": 31
+  },
+  {
+    "question": "What percentage of all registered voters must sign a petition to propose or reject a law through initiative and referendum?",
+    "choices": [
+      "At least 10 percent",
+      "At least 3 percent",
+      "At least 5 percent",
+      "At least 25 percent"
+    ],
+    "answer": "At least 10 percent",
+    "article": "Article VI",
+    "section": 32
+  },
+  {
+    "question": "In whom is executive power vested?",
+    "choices": [
+      "The President of the Philippines",
+      "The Cabinet of the Philippines",
+      "The Congress of the Philippines",
+      "The Executive Secretary"
+    ],
+    "answer": "The President of the Philippines",
+    "article": "Article VII",
+    "section": 1
+  },
+  {
+    "question": "How old must a candidate for President be on the day of the election?",
+    "choices": [
+      "At least 40 years",
+      "At least 35 years",
+      "At least 45 years",
+      "At least 50 years"
+    ],
+    "answer": "At least 40 years",
+    "article": "Article VII",
+    "section": 2
+  },
+  {
+    "question": "For how long must a candidate for President have been a resident of the Philippines immediately before the election?",
+    "choices": [
+      "At least ten years",
+      "At least two years",
+      "At least five years",
+      "At least fifteen years"
+    ],
+    "answer": "At least ten years",
+    "article": "Article VII",
+    "section": 2
+  },
+  {
+    "question": "How long is the term of the President and the Vice-President?",
+    "choices": [
+      "Six years",
+      "Four years",
+      "Five years",
+      "Seven years"
+    ],
+    "answer": "Six years",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "At noon on which date does the term of the President begin?",
+    "choices": [
+      "June 30",
+      "January 1",
+      "June 12",
+      "July 4"
+    ],
+    "answer": "June 30",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "May the President run for reelection?",
+    "choices": [
+      "No, the President is not eligible for any reelection",
+      "Yes, but only for one more term of six years",
+      "Yes, but only if Congress gives its consent",
+      "Yes, with no limit on the number of terms"
+    ],
+    "answer": "No, the President is not eligible for any reelection",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "For how many successive terms may a Vice-President serve?",
+    "choices": [
+      "Two",
+      "One",
+      "Three",
+      "Any number"
+    ],
+    "answer": "Two",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "If two or more candidates for President tie for the highest number of votes, who chooses the winner?",
+    "choices": [
+      "Congress, by a majority of all the Members of both Houses voting separately",
+      "The Supreme Court, by a majority of all the Justices sitting en banc",
+      "The Commission on Elections, by drawing lots in the presence of both candidates",
+      "The voters, in a special runoff election held within sixty days"
+    ],
+    "answer": "Congress, by a majority of all the Members of both Houses voting separately",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "Which body is the sole judge of all contests relating to the election of the President or Vice-President?",
+    "choices": [
+      "The Supreme Court, sitting en banc",
+      "The Senate Electoral Tribunal",
+      "The Commission on Elections",
+      "The Congress in joint session"
+    ],
+    "answer": "The Supreme Court, sitting en banc",
+    "article": "Article VII",
+    "section": 4
+  },
+  {
+    "question": "Who becomes President if the President dies, is permanently disabled, is removed, or resigns?",
+    "choices": [
+      "The Vice-President",
+      "The President of the Senate",
+      "The Speaker of the House of Representatives",
+      "The Chief Justice"
+    ],
+    "answer": "The Vice-President",
+    "article": "Article VII",
+    "section": 8
+  },
+  {
+    "question": "Who first acts as President if both the President and the Vice-President die or resign?",
+    "choices": [
+      "The President of the Senate",
+      "The Speaker of the House of Representatives",
+      "The Chief Justice",
+      "The Executive Secretary"
+    ],
+    "answer": "The President of the Senate",
+    "article": "Article VII",
+    "section": 8
+  },
+  {
+    "question": "From among whom does the President nominate a new Vice-President when the office becomes vacant?",
+    "choices": [
+      "The Members of the Senate and the House of Representatives",
+      "The members of the Cabinet and the heads of executive agencies",
+      "The Justices of the Supreme Court and the Court of Appeals",
+      "The governors of the provinces and the mayors of the cities"
+    ],
+    "answer": "The Members of the Senate and the House of Representatives",
+    "article": "Article VII",
+    "section": 9
+  },
+  {
+    "question": "During his tenure, the President may not appoint to certain high offices his spouse and relatives within which civil degree?",
+    "choices": [
+      "The fourth",
+      "The second",
+      "The third",
+      "The sixth"
+    ],
+    "answer": "The fourth",
+    "article": "Article VII",
+    "section": 13
+  },
+  {
+    "question": "How long before the next presidential elections does the ban on presidential appointments begin?",
+    "choices": [
+      "Two months",
+      "One month",
+      "Three months",
+      "Six months"
+    ],
+    "answer": "Two months",
+    "article": "Article VII",
+    "section": 15
+  },
+  {
+    "question": "Over what does the President have control?",
+    "choices": [
+      "All the executive departments, bureaus, and offices",
+      "All the courts, tribunals, and quasi-judicial agencies",
+      "All the provinces, cities, municipalities, and barangays",
+      "All the Constitutional Commissions and their offices"
+    ],
+    "answer": "All the executive departments, bureaus, and offices",
+    "article": "Article VII",
+    "section": 17
+  },
+  {
+    "question": "Who is the Commander-in-Chief of all armed forces of the Philippines?",
+    "choices": [
+      "The President",
+      "The Secretary of National Defense",
+      "The Chief of Staff",
+      "The President of the Senate"
+    ],
+    "answer": "The President",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "For how long may the President initially place the Philippines under martial law?",
+    "choices": [
+      "Not more than 60 days",
+      "Not more than 30 days",
+      "Not more than 90 days",
+      "Not more than 180 days"
+    ],
+    "answer": "Not more than 60 days",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "Within how many hours after proclaiming martial law must the President report to Congress?",
+    "choices": [
+      "48",
+      "12",
+      "24",
+      "72"
+    ],
+    "answer": "48",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "What vote does Congress need to revoke a proclamation of martial law?",
+    "choices": [
+      "At least a majority of all its Members, voting jointly",
+      "At least two-thirds of all its Members, voting separately",
+      "At least three-fourths of all its Members, voting jointly",
+      "A unanimous vote of the Senate"
+    ],
+    "answer": "At least a majority of all its Members, voting jointly",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "Within how many days must the Supreme Court decide a case questioning the factual basis of martial law?",
+    "choices": [
+      "30",
+      "15",
+      "60",
+      "90"
+    ],
+    "answer": "30",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "While the writ of habeas corpus is suspended, a person arrested must be released unless judicially charged within how many days?",
+    "choices": [
+      "Three",
+      "One",
+      "Five",
+      "Ten"
+    ],
+    "answer": "Three",
+    "article": "Article VII",
+    "section": 18
+  },
+  {
+    "question": "When may the President grant a pardon?",
+    "choices": [
+      "After conviction by final judgment",
+      "After arrest without a warrant",
+      "After arraignment before a trial court",
+      "After the filing of charges"
+    ],
+    "answer": "After conviction by final judgment",
+    "article": "Article VII",
+    "section": 19
+  },
+  {
+    "question": "Whose concurrence does the President need to grant amnesty?",
+    "choices": [
+      "A majority of all the Members of the Congress",
+      "Two-thirds of the Justices of the Supreme Court",
+      "The Commission on Human Rights",
+      "A majority of the Cabinet"
+    ],
+    "answer": "A majority of all the Members of the Congress",
+    "article": "Article VII",
+    "section": 19
+  },
+  {
+    "question": "Whose prior concurrence does the President need to contract or guarantee foreign loans?",
+    "choices": [
+      "The Monetary Board",
+      "The Supreme Court",
+      "The Commission on Audit",
+      "The House of Representatives"
+    ],
+    "answer": "The Monetary Board",
+    "article": "Article VII",
+    "section": 20
+  },
+  {
+    "question": "What does a treaty need to be valid and effective?",
+    "choices": [
+      "The concurrence of at least two-thirds of all the Members of the Senate",
+      "The concurrence of a majority of the House of Representatives",
+      "The approval of the Supreme Court",
+      "Ratification in a national plebiscite"
+    ],
+    "answer": "The concurrence of at least two-thirds of all the Members of the Senate",
+    "article": "Article VII",
+    "section": 21
+  },
+  {
+    "question": "Within how many days from the opening of every regular session must the President submit the budget to Congress?",
+    "choices": [
+      "30",
+      "15",
+      "60",
+      "90"
+    ],
+    "answer": "30",
+    "article": "Article VII",
+    "section": 22
+  },
+  {
+    "question": "When does the President address Congress each year?",
+    "choices": [
+      "At the opening of its regular session",
+      "At the end of every fiscal year",
+      "On the anniversary of independence",
+      "On the first working day of January"
+    ],
+    "answer": "At the opening of its regular session",
+    "article": "Article VII",
+    "section": 23
+  },
+  {
+    "question": "In what is judicial power vested?",
+    "choices": [
+      "One Supreme Court and such lower courts as may be established by law",
+      "The Supreme Court, the Department of Justice, and the Senate",
+      "The Supreme Court, the Sandiganbayan, and the Office of the Ombudsman",
+      "The Judicial and Bar Council and such courts as it may create"
+    ],
+    "answer": "One Supreme Court and such lower courts as may be established by law",
+    "article": "Article VIII",
+    "section": 1
+  },
+  {
+    "question": "What kind of autonomy does the Judiciary enjoy?",
+    "choices": [
+      "Fiscal autonomy",
+      "Local autonomy",
+      "Academic autonomy",
+      "Regional autonomy"
+    ],
+    "answer": "Fiscal autonomy",
+    "article": "Article VIII",
+    "section": 3
+  },
+  {
+    "question": "Besides the Chief Justice, how many Associate Justices does the Supreme Court have?",
+    "choices": [
+      "14",
+      "10",
+      "12",
+      "16"
+    ],
+    "answer": "14",
+    "article": "Article VIII",
+    "section": 4
+  },
+  {
+    "question": "Within how many days must a vacancy in the Supreme Court be filled?",
+    "choices": [
+      "90",
+      "30",
+      "60",
+      "180"
+    ],
+    "answer": "90",
+    "article": "Article VIII",
+    "section": 4
+  },
+  {
+    "question": "Which body promulgates the rules on pleading, practice, and procedure in all courts?",
+    "choices": [
+      "The Supreme Court",
+      "The Congress",
+      "The Department of Justice",
+      "The Judicial and Bar Council"
+    ],
+    "answer": "The Supreme Court",
+    "article": "Article VIII",
+    "section": 5
+  },
+  {
+    "question": "Which body has administrative supervision over all courts and their personnel?",
+    "choices": [
+      "The Supreme Court",
+      "The Department of Justice",
+      "The Office of the President",
+      "The Civil Service Commission"
+    ],
+    "answer": "The Supreme Court",
+    "article": "Article VIII",
+    "section": 6
+  },
+  {
+    "question": "How old must a Member of the Supreme Court be?",
+    "choices": [
+      "At least 40 years",
+      "At least 35 years",
+      "At least 45 years",
+      "At least 50 years"
+    ],
+    "answer": "At least 40 years",
+    "article": "Article VIII",
+    "section": 7
+  },
+  {
+    "question": "For how long must a Member of the Supreme Court have been a judge of a lower court or engaged in the practice of law?",
+    "choices": [
+      "15 years or more",
+      "5 years or more",
+      "10 years or more",
+      "20 years or more"
+    ],
+    "answer": "15 years or more",
+    "article": "Article VIII",
+    "section": 7
+  },
+  {
+    "question": "Who is the ex officio Chairman of the Judicial and Bar Council?",
+    "choices": [
+      "The Chief Justice",
+      "The Secretary of Justice",
+      "The President of the Philippines",
+      "A representative of the Integrated Bar"
+    ],
+    "answer": "The Chief Justice",
+    "article": "Article VIII",
+    "section": 8
+  },
+  {
+    "question": "At least how many nominees must the Judicial and Bar Council prepare for every vacancy?",
+    "choices": [
+      "Three",
+      "Two",
+      "Five",
+      "Seven"
+    ],
+    "answer": "Three",
+    "article": "Article VIII",
+    "section": 9
+  },
+  {
+    "question": "At what age do Justices of the Supreme Court and judges of lower courts reach the end of their tenure?",
+    "choices": [
+      "70",
+      "60",
+      "65",
+      "75"
+    ],
+    "answer": "70",
+    "article": "Article VIII",
+    "section": 11
+  },
+  {
+    "question": "What must every court decision express clearly and distinctly?",
+    "choices": [
+      "The facts and the law on which it is based",
+      "The names and addresses of all the witnesses",
+      "The opinion and advice of the prosecutor",
+      "The cost and the length of the proceedings"
+    ],
+    "answer": "The facts and the law on which it is based",
+    "article": "Article VIII",
+    "section": 14
+  },
+  {
+    "question": "Within how many months from submission must the Supreme Court decide or resolve a case?",
+    "choices": [
+      "24",
+      "12",
+      "18",
+      "36"
+    ],
+    "answer": "24",
+    "article": "Article VIII",
+    "section": 15
+  },
+  {
+    "question": "Unless reduced by the Supreme Court, how many months do lower courts that are not collegiate have to decide a case?",
+    "choices": [
+      "Three",
+      "Six",
+      "Twelve",
+      "Twenty-four"
+    ],
+    "answer": "Three",
+    "article": "Article VIII",
+    "section": 15
+  },
+  {
+    "question": "Which are the three Constitutional Commissions?",
+    "choices": [
+      "The Civil Service Commission, the Commission on Elections, and the Commission on Audit",
+      "The Commission on Elections, the Commission on Human Rights, and the Commission on Audit",
+      "The Civil Service Commission, the Commission on Audit, and the Commission on Appointments",
+      "The Commission on Elections, the Judicial and Bar Council, and the Civil Service Commission"
+    ],
+    "answer": "The Civil Service Commission, the Commission on Elections, and the Commission on Audit",
+    "article": "Article IX-A",
+    "section": 1
+  },
+  {
+    "question": "Within how many days from submission must a Constitutional Commission decide a case?",
+    "choices": [
+      "60",
+      "15",
+      "90",
+      "120"
+    ],
+    "answer": "60",
+    "article": "Article IX-A",
+    "section": 7
+  },
+  {
+    "question": "Within how many days from receipt may a party bring a ruling of a Constitutional Commission to the Supreme Court on certiorari?",
+    "choices": [
+      "30",
+      "10",
+      "60",
+      "90"
+    ],
+    "answer": "30",
+    "article": "Article IX-A",
+    "section": 7
+  },
+  {
+    "question": "Besides the Chairman, how many Commissioners does the Civil Service Commission have?",
+    "choices": [
+      "Two",
+      "Four",
+      "Six",
+      "Eight"
+    ],
+    "answer": "Two",
+    "article": "Article IX-B",
+    "section": 1
+  },
+  {
+    "question": "How long is the term of the Chairman of the Civil Service Commission?",
+    "choices": [
+      "Seven years without reappointment",
+      "Six years with one reappointment",
+      "Five years without reappointment",
+      "Three years with two reappointments"
+    ],
+    "answer": "Seven years without reappointment",
+    "article": "Article IX-B",
+    "section": 1
+  },
+  {
+    "question": "According to what are appointments in the civil service made, as far as practicable by competitive examination?",
+    "choices": [
+      "Merit and fitness",
+      "Seniority and loyalty",
+      "Party and region",
+      "Age and residence"
+    ],
+    "answer": "Merit and fitness",
+    "article": "Article IX-B",
+    "section": 2
+  },
+  {
+    "question": "For what may an officer or employee of the civil service be removed or suspended?",
+    "choices": [
+      "Only for cause provided by law",
+      "Any reason given by his superior",
+      "Joining a union",
+      "Voting in an election"
+    ],
+    "answer": "Only for cause provided by law",
+    "article": "Article IX-B",
+    "section": 2
+  },
+  {
+    "question": "For how long after an election may a losing candidate not be appointed to any government office?",
+    "choices": [
+      "One year",
+      "Six months",
+      "Two years",
+      "Three years"
+    ],
+    "answer": "One year",
+    "article": "Article IX-B",
+    "section": 6
+  },
+  {
+    "question": "Whose consent does a public officer need to accept a present, emolument, office, or title from a foreign government?",
+    "choices": [
+      "The Congress",
+      "The President",
+      "The Supreme Court",
+      "The Civil Service Commission"
+    ],
+    "answer": "The Congress",
+    "article": "Article IX-B",
+    "section": 8
+  },
+  {
+    "question": "Besides the Chairman, how many Commissioners does the Commission on Elections have?",
+    "choices": [
+      "Six",
+      "Two",
+      "Four",
+      "Eight"
+    ],
+    "answer": "Six",
+    "article": "Article IX-C",
+    "section": 1
+  },
+  {
+    "question": "What must a majority of the Commission on Elections, including the Chairman, be?",
+    "choices": [
+      "Members of the Philippine Bar",
+      "Certified public accountants",
+      "Retired military officers",
+      "Former Members of Congress"
+    ],
+    "answer": "Members of the Philippine Bar",
+    "article": "Article IX-C",
+    "section": 1
+  },
+  {
+    "question": "Which body enforces and administers all laws on the conduct of elections, plebiscites, initiatives, referenda, and recalls?",
+    "choices": [
+      "The Commission on Elections",
+      "The Department of Justice",
+      "The Supreme Court",
+      "The Civil Service Commission"
+    ],
+    "answer": "The Commission on Elections",
+    "article": "Article IX-C",
+    "section": 2
+  },
+  {
+    "question": "In how many divisions may the Commission on Elections sit?",
+    "choices": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "Two",
+    "article": "Article IX-C",
+    "section": 3
+  },
+  {
+    "question": "Whose favorable recommendation does the President need to pardon a violation of election laws?",
+    "choices": [
+      "The Commission on Elections",
+      "The Supreme Court",
+      "The Senate",
+      "The Civil Service Commission"
+    ],
+    "answer": "The Commission on Elections",
+    "article": "Article IX-C",
+    "section": 5
+  },
+  {
+    "question": "Unless otherwise fixed in special cases, how many days before the election does the election period begin?",
+    "choices": [
+      "90",
+      "30",
+      "45",
+      "120"
+    ],
+    "answer": "90",
+    "article": "Article IX-C",
+    "section": 9
+  },
+  {
+    "question": "At no time may all Members of the Commission on Audit belong to the same what?",
+    "choices": [
+      "Profession",
+      "Region",
+      "Religion",
+      "University"
+    ],
+    "answer": "Profession",
+    "article": "Article IX-D",
+    "section": 1
+  },
+  {
+    "question": "Which body has the power to examine, audit, and settle all government accounts?",
+    "choices": [
+      "The Commission on Audit",
+      "The Bureau of Internal Revenue",
+      "The Department of Finance",
+      "The Civil Service Commission"
+    ],
+    "answer": "The Commission on Audit",
+    "article": "Article IX-D",
+    "section": 2
+  },
+  {
+    "question": "What are the territorial and political subdivisions of the Philippines?",
+    "choices": [
+      "Provinces, cities, municipalities, and barangays",
+      "Regions, districts, towns, and sitios",
+      "States, counties, cities, and villages",
+      "Islands, provinces, districts, and wards"
+    ],
+    "answer": "Provinces, cities, municipalities, and barangays",
+    "article": "Article X",
+    "section": 1
+  },
+  {
+    "question": "Who exercises general supervision over local governments?",
+    "choices": [
+      "The President",
+      "The Congress",
+      "The Supreme Court",
+      "The Commission on Audit"
+    ],
+    "answer": "The President",
+    "article": "Article X",
+    "section": 4
+  },
+  {
+    "question": "How must the just share of local governments in the national taxes be released to them?",
+    "choices": [
+      "Automatically",
+      "Only with the approval of the Senate",
+      "Only after an election",
+      "Once every three years"
+    ],
+    "answer": "Automatically",
+    "article": "Article X",
+    "section": 6
+  },
+  {
+    "question": "How long is the term of elective local officials, except barangay officials?",
+    "choices": [
+      "Three years",
+      "Two years",
+      "Four years",
+      "Six years"
+    ],
+    "answer": "Three years",
+    "article": "Article X",
+    "section": 8
+  },
+  {
+    "question": "What is needed to create, divide, merge, or abolish a province, city, municipality, or barangay, or to substantially alter its boundary?",
+    "choices": [
+      "Approval by a majority of the votes cast in a plebiscite in the units directly affected",
+      "A law approved by two-thirds of all the Members of the Senate",
+      "An executive order issued by the President with the consent of the governor",
+      "A resolution signed by a majority of the Justices of the Supreme Court"
+    ],
+    "answer": "Approval by a majority of the votes cast in a plebiscite in the units directly affected",
+    "article": "Article X",
+    "section": 10
+  },
+  {
+    "question": "Where does the Constitution create autonomous regions?",
+    "choices": [
+      "In Muslim Mindanao and in the Cordilleras",
+      "In Bicol and in Eastern Visayas",
+      "In Ilocos and in Cagayan Valley",
+      "In Metro Manila and in Palawan"
+    ],
+    "answer": "In Muslim Mindanao and in the Cordilleras",
+    "article": "Article X",
+    "section": 15
+  },
+  {
+    "question": "Who is responsible for the defense and security of the autonomous regions?",
+    "choices": [
+      "The National Government",
+      "The regional governments",
+      "The local police agencies",
+      "The barangays"
+    ],
+    "answer": "The National Government",
+    "article": "Article X",
+    "section": 21
+  },
+  {
+    "question": "How does the Constitution describe public office?",
+    "choices": [
+      "A public trust",
+      "A private right",
+      "A personal privilege",
+      "A property right"
+    ],
+    "answer": "A public trust",
+    "article": "Article XI",
+    "section": 1
+  },
+  {
+    "question": "Which of these officials may be removed from office by impeachment?",
+    "choices": [
+      "The Ombudsman",
+      "A Senator",
+      "A provincial governor",
+      "A Cabinet secretary"
+    ],
+    "answer": "The Ombudsman",
+    "article": "Article XI",
+    "section": 2
+  },
+  {
+    "question": "Which body has the exclusive power to initiate all cases of impeachment?",
+    "choices": [
+      "The House of Representatives",
+      "The Senate of the Philippines",
+      "The Supreme Court en banc",
+      "The Office of the Ombudsman"
+    ],
+    "answer": "The House of Representatives",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "Which body has the sole power to try and decide all cases of impeachment?",
+    "choices": [
+      "The Senate",
+      "The House of Representatives",
+      "The Supreme Court",
+      "The Sandiganbayan"
+    ],
+    "answer": "The Senate",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "What vote is needed to convict a person in an impeachment trial?",
+    "choices": [
+      "Two-thirds of all the Members of the Senate",
+      "A majority of all the Members of the Senate",
+      "Three-fourths of all the Members of the Senate",
+      "A majority of both Houses of Congress"
+    ],
+    "answer": "Two-thirds of all the Members of the Senate",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "How many Members of the House must vote to affirm or override a resolution on the Articles of Impeachment?",
+    "choices": [
+      "At least one-third",
+      "At least one-fourth",
+      "At least a majority",
+      "At least two-thirds"
+    ],
+    "answer": "At least one-third",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "Impeachment proceedings may not be initiated against the same official more than once within what period?",
+    "choices": [
+      "One year",
+      "Six months",
+      "Two years",
+      "Three years"
+    ],
+    "answer": "One year",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "Who presides when the President of the Philippines is on trial for impeachment?",
+    "choices": [
+      "The Chief Justice of the Supreme Court",
+      "The President of the Senate",
+      "The Vice-President",
+      "The Speaker of the House of Representatives"
+    ],
+    "answer": "The Chief Justice of the Supreme Court",
+    "article": "Article XI",
+    "section": 3
+  },
+  {
+    "question": "By what name is the anti-graft court known?",
+    "choices": [
+      "Sandiganbayan",
+      "Tanodbayan",
+      "Katarungang Pambarangay",
+      "Sangguniang Bayan"
+    ],
+    "answer": "Sandiganbayan",
+    "article": "Article XI",
+    "section": 4
+  },
+  {
+    "question": "By what other name is the Ombudsman known?",
+    "choices": [
+      "Tanodbayan",
+      "Sandiganbayan",
+      "Tagausig",
+      "Pangulo"
+    ],
+    "answer": "Tanodbayan",
+    "article": "Article XI",
+    "section": 5
+  },
+  {
+    "question": "How long is the term of the Ombudsman and his Deputies?",
+    "choices": [
+      "Seven years without reappointment",
+      "Six years without reappointment",
+      "Five years with one reappointment",
+      "Three years with two reappointments"
+    ],
+    "answer": "Seven years without reappointment",
+    "article": "Article XI",
+    "section": 11
+  },
+  {
+    "question": "What cannot bar the right of the State to recover property unlawfully acquired by public officials?",
+    "choices": [
+      "Prescription, laches, or estoppel",
+      "Bail, parole, or pardon",
+      "War, treaty, or embargo",
+      "Appeal, protest, or petition"
+    ],
+    "answer": "Prescription, laches, or estoppel",
+    "article": "Article XI",
+    "section": 15
+  },
+  {
+    "question": "What must a public officer submit under oath upon assuming office?",
+    "choices": [
+      "A declaration of his assets, liabilities, and net worth",
+      "A list of his political party, supporters, and contributors",
+      "A medical certificate, a drug test, and a police clearance",
+      "A copy of his school records, diplomas, and licenses"
+    ],
+    "answer": "A declaration of his assets, liabilities, and net worth",
+    "article": "Article XI",
+    "section": 17
+  },
+  {
+    "question": "Who owns all lands of the public domain, minerals, forests, and other natural resources?",
+    "choices": [
+      "The State",
+      "The local governments",
+      "Filipino corporations",
+      "The nearest landowners"
+    ],
+    "answer": "The State",
+    "article": "Article XII",
+    "section": 2
+  },
+  {
+    "question": "Corporations that enter into joint venture agreements with the State to develop natural resources must be at least what percent Filipino-owned?",
+    "choices": [
+      "60 percent",
+      "40 percent",
+      "51 percent",
+      "75 percent"
+    ],
+    "answer": "60 percent",
+    "article": "Article XII",
+    "section": 2
+  },
+  {
+    "question": "What is the longest initial period for agreements on the exploration, development, and use of natural resources?",
+    "choices": [
+      "25 years",
+      "10 years",
+      "50 years",
+      "99 years"
+    ],
+    "answer": "25 years",
+    "article": "Article XII",
+    "section": 2
+  },
+  {
+    "question": "Which of these is a class of lands of the public domain under the Constitution?",
+    "choices": [
+      "National parks",
+      "Residential lands",
+      "Commercial lands",
+      "Industrial lands"
+    ],
+    "answer": "National parks",
+    "article": "Article XII",
+    "section": 3
+  },
+  {
+    "question": "What is the most alienable land of the public domain that a citizen may acquire by purchase, homestead, or grant?",
+    "choices": [
+      "12 hectares",
+      "5 hectares",
+      "24 hectares",
+      "500 hectares"
+    ],
+    "answer": "12 hectares",
+    "article": "Article XII",
+    "section": 3
+  },
+  {
+    "question": "What is the largest area of alienable public land that a private corporation may lease?",
+    "choices": [
+      "1,000 hectares",
+      "12 hectares",
+      "500 hectares",
+      "5,000 hectares"
+    ],
+    "answer": "1,000 hectares",
+    "article": "Article XII",
+    "section": 3
+  },
+  {
+    "question": "What kind of function does the use of property bear?",
+    "choices": [
+      "A social function",
+      "A military function",
+      "A religious function",
+      "A ceremonial function"
+    ],
+    "answer": "A social function",
+    "article": "Article XII",
+    "section": 6
+  },
+  {
+    "question": "In what case may private land pass to a person who is not qualified to acquire lands of the public domain?",
+    "choices": [
+      "Hereditary succession",
+      "Sale at public auction",
+      "Donation by a friend",
+      "Marriage to a citizen"
+    ],
+    "answer": "Hereditary succession",
+    "article": "Article XII",
+    "section": 7
+  },
+  {
+    "question": "What is the longest period for a public utility franchise?",
+    "choices": [
+      "50 years",
+      "25 years",
+      "75 years",
+      "99 years"
+    ],
+    "answer": "50 years",
+    "article": "Article XII",
+    "section": 11
+  },
+  {
+    "question": "Save in cases prescribed by law, to whom is the practice of all professions in the Philippines limited?",
+    "choices": [
+      "Filipino citizens",
+      "Residents of at least five years",
+      "Graduates of Philippine universities",
+      "Members of professional unions"
+    ],
+    "answer": "Filipino citizens",
+    "article": "Article XII",
+    "section": 14
+  },
+  {
+    "question": "When may the State temporarily take over a privately-owned public utility?",
+    "choices": [
+      "In times of national emergency, when the public interest so requires",
+      "In times of peace, when it becomes highly profitable",
+      "After every national election, when a new Congress convenes",
+      "At any time, when a majority of its owners live abroad"
+    ],
+    "answer": "In times of national emergency, when the public interest so requires",
+    "article": "Article XII",
+    "section": 17
+  },
+  {
+    "question": "What does the Constitution not allow in business?",
+    "choices": [
+      "Combinations in restraint of trade",
+      "Cooperatives",
+      "Franchises for public utilities",
+      "Partnerships between citizens"
+    ],
+    "answer": "Combinations in restraint of trade",
+    "article": "Article XII",
+    "section": 19
+  },
+  {
+    "question": "Which independent body must Congress establish to provide policy direction in money, banking, and credit?",
+    "choices": [
+      "A central monetary authority",
+      "A national stock exchange",
+      "A treasury council",
+      "A public credit union"
+    ],
+    "answer": "A central monetary authority",
+    "article": "Article XII",
+    "section": 20
+  },
+  {
+    "question": "Besides security of tenure and humane conditions of work, to what are workers entitled?",
+    "choices": [
+      "A living wage",
+      "Shares in the company",
+      "Free housing",
+      "Employment for life"
+    ],
+    "answer": "A living wage",
+    "article": "Article XIII",
+    "section": 3
+  },
+  {
+    "question": "On whose right to own the lands they till is agrarian reform founded?",
+    "choices": [
+      "Farmers and regular farmworkers who are landless",
+      "Landowners and developers who invest in agriculture",
+      "Foreign investors and lenders who finance farms",
+      "Local governments and cooperatives of traders"
+    ],
+    "answer": "Farmers and regular farmworkers who are landless",
+    "article": "Article XIII",
+    "section": 4
+  },
+  {
+    "question": "How may urban or rural poor dwellers be evicted?",
+    "choices": [
+      "Only in accordance with law and in a just and humane manner",
+      "At any time, if they are given one day of written notice",
+      "Only with the written consent of the mayor of the place",
+      "Only after a plebiscite in the barangay where they live"
+    ],
+    "answer": "Only in accordance with law and in a just and humane manner",
+    "article": "Article XIII",
+    "section": 10
+  },
+  {
+    "question": "To whom shall the State endeavor to provide free medical care?",
+    "choices": [
+      "Paupers",
+      "Government employees",
+      "Students",
+      "Overseas workers"
+    ],
+    "answer": "Paupers",
+    "article": "Article XIII",
+    "section": 11
+  },
+  {
+    "question": "Which independent office does Article XIII create?",
+    "choices": [
+      "The Commission on Human Rights",
+      "The Commission on Audit",
+      "The Commission on Appointments",
+      "The Commission on Elections"
+    ],
+    "answer": "The Commission on Human Rights",
+    "article": "Article XIII",
+    "section": 17
+  },
+  {
+    "question": "What must a majority of the members of the Commission on Human Rights be?",
+    "choices": [
+      "Members of the Bar",
+      "Licensed physicians",
+      "Social workers",
+      "Public school teachers"
+    ],
+    "answer": "Members of the Bar",
+    "article": "Article XIII",
+    "section": 17
+  },
+  {
+    "question": "Over what may the Commission on Human Rights exercise visitorial powers?",
+    "choices": [
+      "Jails, prisons, or detention facilities",
+      "Schools, colleges, or universities",
+      "Banks, lenders, or insurers",
+      "Embassies, consulates, or missions"
+    ],
+    "answer": "Jails, prisons, or detention facilities",
+    "article": "Article XIII",
+    "section": 18
+  },
+  {
+    "question": "What right of all citizens must the State protect and promote under Article XIV, Section 1?",
+    "choices": [
+      "The right to quality education at all levels",
+      "The right to study abroad for free",
+      "The right to private tutoring",
+      "The right to a government scholarship"
+    ],
+    "answer": "The right to quality education at all levels",
+    "article": "Article XIV",
+    "section": 1
+  },
+  {
+    "question": "At which levels must the State establish a system of free public education?",
+    "choices": [
+      "Elementary and high school",
+      "Preschool and elementary",
+      "High school and college",
+      "College and graduate school"
+    ],
+    "answer": "Elementary and high school",
+    "article": "Article XIV",
+    "section": 2
+  },
+  {
+    "question": "Which level of education is compulsory for all children of school age?",
+    "choices": [
+      "Elementary",
+      "Preschool",
+      "High school",
+      "College"
+    ],
+    "answer": "Elementary",
+    "article": "Article XIV",
+    "section": 2
+  },
+  {
+    "question": "What must all educational institutions include in the curricula?",
+    "choices": [
+      "The study of the Constitution",
+      "The study of a foreign religion",
+      "The study of military strategy",
+      "The study of business law"
+    ],
+    "answer": "The study of the Constitution",
+    "article": "Article XIV",
+    "section": 3
+  },
+  {
+    "question": "What is the largest share of the enrollment in any school that a group of aliens may comprise?",
+    "choices": [
+      "One-third",
+      "One-tenth",
+      "One-half",
+      "Two-thirds"
+    ],
+    "answer": "One-third",
+    "article": "Article XIV",
+    "section": 4
+  },
+  {
+    "question": "To what must the State assign the highest budgetary priority?",
+    "choices": [
+      "Education",
+      "National defense",
+      "Infrastructure",
+      "Agriculture"
+    ],
+    "answer": "Education",
+    "article": "Article XIV",
+    "section": 5
+  },
+  {
+    "question": "Where must academic freedom be enjoyed?",
+    "choices": [
+      "In all institutions of higher learning",
+      "In state universities and colleges only",
+      "In private schools and seminaries only",
+      "In elementary and high schools only"
+    ],
+    "answer": "In all institutions of higher learning",
+    "article": "Article XIV",
+    "section": 5
+  },
+  {
+    "question": "What is the national language of the Philippines?",
+    "choices": [
+      "Filipino",
+      "Tagalog",
+      "English",
+      "Cebuano"
+    ],
+    "answer": "Filipino",
+    "article": "Article XIV",
+    "section": 6
+  },
+  {
+    "question": "What are the official languages for communication and instruction, until otherwise provided by law?",
+    "choices": [
+      "Filipino and English",
+      "Filipino and Spanish",
+      "Tagalog and Cebuano",
+      "English and Arabic"
+    ],
+    "answer": "Filipino and English",
+    "article": "Article XIV",
+    "section": 7
+  },
+  {
+    "question": "Which languages must be promoted on a voluntary and optional basis?",
+    "choices": [
+      "Spanish and Arabic",
+      "Chinese and Japanese",
+      "French and German",
+      "Malay and Hindi"
+    ],
+    "answer": "Spanish and Arabic",
+    "article": "Article XIV",
+    "section": 7
+  },
+  {
+    "question": "In which languages must the Constitution be promulgated?",
+    "choices": [
+      "Filipino and English",
+      "Filipino and Spanish",
+      "English and Spanish",
+      "Filipino and Arabic"
+    ],
+    "answer": "Filipino and English",
+    "article": "Article XIV",
+    "section": 8
+  },
+  {
+    "question": "What should sports programs foster, for the development of a healthy and alert citizenry?",
+    "choices": [
+      "Self-discipline, teamwork, and excellence",
+      "Obedience, silence, and respect for rank",
+      "Rivalry, popularity, and personal wealth",
+      "Speed, strength, and physical beauty"
+    ],
+    "answer": "Self-discipline, teamwork, and excellence",
+    "article": "Article XIV",
+    "section": 19
+  },
+  {
+    "question": "What does the State recognize as the foundation of the nation?",
+    "choices": [
+      "The Filipino family",
+      "The armed forces",
+      "The barangay",
+      "The Church"
+    ],
+    "answer": "The Filipino family",
+    "article": "Article XV",
+    "section": 1
+  },
+  {
+    "question": "How does the Constitution describe marriage?",
+    "choices": [
+      "An inviolable social institution",
+      "A private contract between families",
+      "A religious duty of all believers",
+      "A temporary civil partnership"
+    ],
+    "answer": "An inviolable social institution",
+    "article": "Article XV",
+    "section": 2
+  },
+  {
+    "question": "Who has the duty to care for its elderly members?",
+    "choices": [
+      "The family",
+      "The barangay",
+      "The employer",
+      "The school"
+    ],
+    "answer": "The family",
+    "article": "Article XV",
+    "section": 4
+  },
+  {
+    "question": "How does the Constitution describe the flag of the Philippines?",
+    "choices": [
+      "Red, white, and blue, with a sun and three stars",
+      "Red, white, and blue, with a sun and eight stars",
+      "Red, white, and green, with a sun and three stars",
+      "Blue, red, and yellow, with three stars and no sun"
+    ],
+    "answer": "Red, white, and blue, with a sun and three stars",
+    "article": "Article XVI",
+    "section": 1
+  },
+  {
+    "question": "What is needed before a law adopting a new national name, anthem, or seal takes effect?",
+    "choices": [
+      "Ratification by the people in a national referendum",
+      "Approval by the Supreme Court sitting en banc",
+      "Approval by two-thirds of all the Members of the Senate",
+      "A proclamation signed by the President and the Cabinet"
+    ],
+    "answer": "Ratification by the people in a national referendum",
+    "article": "Article XVI",
+    "section": 2
+  },
+  {
+    "question": "Without what may the State not be sued?",
+    "choices": [
+      "Its consent",
+      "A bond",
+      "A government lawyer",
+      "A vote of the barangay"
+    ],
+    "answer": "Its consent",
+    "article": "Article XVI",
+    "section": 3
+  },
+  {
+    "question": "Except in times of war or other national emergency declared by Congress, how long may the tour of duty of the Chief of Staff last?",
+    "choices": [
+      "Not more than three years",
+      "Not more than one year",
+      "Not more than four years",
+      "Not more than six years"
+    ],
+    "answer": "Not more than three years",
+    "article": "Article XVI",
+    "section": 5
+  },
+  {
+    "question": "What must the police force of the State be?",
+    "choices": [
+      "National in scope and civilian in character",
+      "Local in scope and military in character",
+      "National in scope and military in character",
+      "Regional in scope and private in character"
+    ],
+    "answer": "National in scope and civilian in character",
+    "article": "Article XVI",
+    "section": 6
+  },
+  {
+    "question": "What share of a corporation that owns or manages mass media must belong to Filipino citizens?",
+    "choices": [
+      "All of it",
+      "At least 51 percent",
+      "At least 60 percent",
+      "At least 70 percent"
+    ],
+    "answer": "All of it",
+    "article": "Article XVI",
+    "section": 11
+  },
+  {
+    "question": "At least what percentage of the capital of a corporation in the advertising industry must be owned by Filipino citizens?",
+    "choices": [
+      "70 percent",
+      "40 percent",
+      "51 percent",
+      "60 percent"
+    ],
+    "answer": "70 percent",
+    "article": "Article XVI",
+    "section": 11
+  },
+  {
+    "question": "What vote does Congress need to propose an amendment to the Constitution?",
+    "choices": [
+      "Three-fourths of all its Members",
+      "A majority of all its Members",
+      "Two-thirds of all its Members",
+      "One-third of all its Members"
+    ],
+    "answer": "Three-fourths of all its Members",
+    "article": "Article XVII",
+    "section": 1
+  },
+  {
+    "question": "What percentage of all registered voters must sign a petition to propose amendments through initiative?",
+    "choices": [
+      "At least 12 percent",
+      "At least 3 percent",
+      "At least 5 percent",
+      "At least 25 percent"
+    ],
+    "answer": "At least 12 percent",
+    "article": "Article XVII",
+    "section": 2
+  },
+  {
+    "question": "How often may the Constitution be amended through initiative?",
+    "choices": [
+      "Not oftener than once every five years",
+      "Not oftener than once a year",
+      "Not oftener than once every three years",
+      "Not oftener than once every ten years"
+    ],
+    "answer": "Not oftener than once every five years",
+    "article": "Article XVII",
+    "section": 2
+  },
+  {
+    "question": "By what vote may Congress call a constitutional convention?",
+    "choices": [
+      "Two-thirds of all its Members",
+      "One-third of all its Members",
+      "Three-fourths of all its Members",
+      "A unanimous vote"
+    ],
+    "answer": "Two-thirds of all its Members",
+    "article": "Article XVII",
+    "section": 3
+  },
+  {
+    "question": "When does an amendment proposed by Congress or a constitutional convention become valid?",
+    "choices": [
+      "When ratified by a majority of the votes cast in a plebiscite",
+      "When signed by the President",
+      "When approved by the Supreme Court en banc",
+      "When ratified by three-fourths of the provinces"
+    ],
+    "answer": "When ratified by a majority of the votes cast in a plebiscite",
+    "article": "Article XVII",
+    "section": 4
+  },
+  {
+    "question": "When must the plebiscite on a proposed amendment from Congress or a constitutional convention be held after the approval of the amendment?",
+    "choices": [
+      "Not earlier than 60 days nor later than 90 days",
+      "Not earlier than 10 days nor later than 30 days",
+      "Not earlier than 30 days nor later than 45 days",
+      "Not earlier than 120 days nor later than 180 days"
+    ],
+    "answer": "Not earlier than 60 days nor later than 90 days",
+    "article": "Article XVII",
+    "section": 4
+  },
+  {
+    "question": "When were the first elections of Members of Congress under the 1987 Constitution to be held?",
+    "choices": [
+      "On the second Monday of May, 1987",
+      "On the first Monday of November, 1986",
+      "On the last Monday of June, 1988",
+      "On the second Monday of May, 1992"
+    ],
+    "answer": "On the second Monday of May, 1987",
+    "article": "Article XVIII",
+    "section": 1
+  },
+  {
+    "question": "What happened to existing laws that were consistent with the new Constitution?",
+    "choices": [
+      "They remained operative until amended, repealed, or revoked",
+      "They were repealed on the day of its ratification",
+      "They expired one year after its ratification",
+      "They had to be approved again in a national plebiscite"
+    ],
+    "answer": "They remained operative until amended, repealed, or revoked",
+    "article": "Article XVIII",
+    "section": 3
+  },
+  {
+    "question": "Until noon of which date was the term of the President and Vice-President elected in February 1986 extended?",
+    "choices": [
+      "June 30, 1992",
+      "June 30, 1990",
+      "December 31, 1991",
+      "June 30, 1998"
+    ],
+    "answer": "June 30, 1992",
+    "article": "Article XVIII",
+    "section": 5
+  },
+  {
+    "question": "After 1991, under what may foreign military bases, troops, or facilities be allowed in the Philippines?",
+    "choices": [
+      "A treaty duly concurred in by the Senate",
+      "An executive order of the President",
+      "An agreement with a local government",
+      "A ruling of the Supreme Court"
+    ],
+    "answer": "A treaty duly concurred in by the Senate",
+    "article": "Article XVIII",
+    "section": 25
+  },
+  {
+    "question": "When did the 1987 Constitution take effect?",
+    "choices": [
+      "Immediately upon its ratification in a plebiscite",
+      "On the first day of the year after its approval",
+      "Upon its approval by two-thirds of the Congress",
+      "One year after its publication in a newspaper"
+    ],
+    "answer": "Immediately upon its ratification in a plebiscite",
+    "article": "Article XVIII",
+    "section": 27
+  },
+  {
+    "question": "On what date was the 1987 Constitution ratified?",
+    "choices": [
+      "February 2, 1987",
+      "February 25, 1986",
+      "October 15, 1986",
+      "June 12, 1987"
+    ],
+    "answer": "February 2, 1987",
+    "article": "Article XVIII"
+  }
+]

@@ -58,8 +58,6 @@ import philippineconstitution.shared.generated.resources.Res
 import philippineconstitution.shared.generated.resources.destination_settings
 import philippineconstitution.shared.generated.resources.settings_about
 import philippineconstitution.shared.generated.resources.settings_article_text_size
-import philippineconstitution.shared.generated.resources.settings_contact
-import philippineconstitution.shared.generated.resources.settings_contact_summary
 import philippineconstitution.shared.generated.resources.settings_feedback
 import philippineconstitution.shared.generated.resources.settings_font
 import philippineconstitution.shared.generated.resources.settings_font_mono
@@ -76,6 +74,8 @@ import philippineconstitution.shared.generated.resources.settings_rating
 import philippineconstitution.shared.generated.resources.settings_rating_summary
 import philippineconstitution.shared.generated.resources.settings_reading
 import philippineconstitution.shared.generated.resources.settings_section_text_size
+import philippineconstitution.shared.generated.resources.settings_support
+import philippineconstitution.shared.generated.resources.settings_support_summary
 import philippineconstitution.shared.generated.resources.settings_text_size_sample
 import philippineconstitution.shared.generated.resources.settings_theme
 import philippineconstitution.shared.generated.resources.settings_theme_black
@@ -85,7 +85,10 @@ import philippineconstitution.shared.generated.resources.settings_theme_sepia
 import philippineconstitution.shared.generated.resources.settings_theme_system
 import philippineconstitution.shared.generated.resources.settings_version
 
-private const val CONTACT_URI = "mailto:lowbottgames@gmail.com"
+private const val SUPPORT_URL =
+    "https://deanalvero.github.io/philippine-constitution/support.html"
+private const val PRIVACY_URL =
+    "https://deanalvero.github.io/philippine-constitution/privacy.html"
 
 @Composable
 fun SettingsScreen(
@@ -190,15 +193,16 @@ private fun SettingsContent(
                     )
                 }
                 SettingsLink(
-                    title = stringResource(Res.string.settings_contact),
-                    summary = stringResource(Res.string.settings_contact_summary),
-                    onClick = { onLinkClick(CONTACT_URI) },
+                    title = stringResource(Res.string.settings_support),
+                    summary = stringResource(Res.string.settings_support_summary),
+                    onClick = { onLinkClick(SUPPORT_URL) },
                 )
 
                 SettingsHeading(stringResource(Res.string.settings_about))
-                SettingsInfo(
+                SettingsLink(
                     title = stringResource(Res.string.settings_privacy),
                     summary = stringResource(Res.string.settings_privacy_summary),
+                    onClick = { onLinkClick(PRIVACY_URL) },
                 )
                 appInfo.versionName?.let { versionName ->
                     SettingsInfo(
