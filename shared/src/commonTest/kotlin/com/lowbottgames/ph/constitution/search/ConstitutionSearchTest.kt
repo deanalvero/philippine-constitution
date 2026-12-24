@@ -1,9 +1,10 @@
 package com.lowbottgames.ph.constitution.search
 
-import com.lowbottgames.ph.constitution.data.toContentItems
 import com.lowbottgames.ph.constitution.testConstitution
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class ConstitutionSearchTest {
 
@@ -12,8 +13,8 @@ class ConstitutionSearchTest {
     private fun idsFor(query: String) = search.search(query).items.map { it.id }
 
     @Test
-    fun blankQueryReturnsEverything() {
-        assertEquals(testConstitution.toContentItems(), search.search("  ").items)
+    fun blankQueryReturnsNothing() {
+        assertEquals(emptyList(), idsFor("  "))
     }
 
     @Test
@@ -26,7 +27,6 @@ class ConstitutionSearchTest {
     @Test
     fun extraWhitespaceIsIgnored() {
         assertEquals(listOf("article-3-section-1"), idsFor("  due   process "))
-        assertEquals("due process", search.search("  due   process ").highlight)
     }
 
     @Test
@@ -49,6 +49,10 @@ class ConstitutionSearchTest {
             "Article III, Section 1(2)",
             "Art. III Sec. 1 (2)(a)",
             "Section 1(2), Article III",
+            "art3 sec1",
+            "3.1",
+            "III.1",
+            "3:1",
         ).forEach { assertEquals(listOf("article-3-section-1"), idsFor(it), it) }
     }
 
@@ -59,6 +63,8 @@ class ConstitutionSearchTest {
             "Art. IX(B) Sec. 2",
             "Art. 9 B, Sec. 2",
             "Section 2, Article IX-B",
+            "9B.2",
+            "IX-B.2",
         ).forEach { assertEquals(listOf("article-9-b-section-2"), idsFor(it), it) }
         assertEquals(
             listOf("article-9-a-section-1", "article-9-b-section-1"),
@@ -77,6 +83,7 @@ class ConstitutionSearchTest {
     @Test
     fun unknownCitationReturnsNothing() {
         assertEquals(emptyList(), idsFor("Article III Section 99"))
+        assertEquals(emptyList(), idsFor("3.99"))
     }
 
     @Test
@@ -86,9 +93,49 @@ class ConstitutionSearchTest {
     }
 
     @Test
-    fun highlightRangesCoverEveryMatch() {
-        assertEquals(listOf(0..2, 8..10), highlightRanges("Law and law", "law"))
-        assertEquals(listOf(4..11), highlightRanges("The people’s right", "people's"))
-        assertEquals(emptyList(), highlightRanges("Law", ""))
+    fun everyWordMustMatchInAnyOrder() {
+        assertEquals(listOf("article-3-section-1"), idsFor("law process deprived"))
+        assertFalse(search.search("law process deprived").isPartialMatch)
+    }
+
+    @Test
+    fun fallsBackToTheClosestMatches() {
+        val results = search.search("branches embraces unicorn")
+
+        assertTrue(results.isPartialMatch)
+        assertEquals(listOf("article-9-b-section-2"), results.items.map { it.id })
+        assertEquals(emptyList(), idsFor("unicorn"))
+    }
+
+    @Test
+    fun headingsAndPhrasesRankFirst() {
+        assertEquals("article-9-b-section-1-heading", idsFor("civil service commission").first())
+        assertEquals(
+            listOf("article-9-b-section-1-heading", "article-9-b-section-1", "article-9-b-section-2"),
+            idsFor("civil service"),
+        )
+    }
+
+    @Test
+    fun quotedPhrasesMatchExactly() {
+        assertEquals(listOf("article-3-section-1"), idsFor("\"due process\""))
+        assertEquals(emptyList(), idsFor("\"process due\""))
+        assertEquals(listOf("article-3-section-1"), idsFor("“due process” law"))
+    }
+
+    @Test
+    fun singularAndPluralWordsMatchEachOther() {
+        assertEquals(idsFor("commission"), idsFor("commissions"))
+        assertEquals(listOf("article-3-section-2"), idsFor("paragraphs"))
+    }
+
+    @Test
+    fun matchesAreHighlighted() {
+        val matcher = search.search("due process of law").matcher
+
+        assertEquals(listOf(8..25, 28..30), matcher.ranges("without due process of law. Law"))
+        assertEquals(listOf(4..11), search.search("people's").matcher.ranges("The people’s right"))
+        assertEquals(listOf(4..4), search.search("(").matcher.ranges("The (a)"))
+        assertEquals(emptyList(), SearchMatcher.None.ranges("Law"))
     }
 }

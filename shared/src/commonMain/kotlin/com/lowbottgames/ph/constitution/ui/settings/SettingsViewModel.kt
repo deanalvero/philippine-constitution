@@ -1,15 +1,25 @@
 package com.lowbottgames.ph.constitution.ui.settings
 
 import androidx.lifecycle.ViewModel
-import com.lowbottgames.ph.constitution.data.TextSizeRepository
-import com.lowbottgames.ph.constitution.data.TextSizes
+import com.lowbottgames.ph.constitution.data.LineSpacing
+import com.lowbottgames.ph.constitution.data.ReadingFont
+import com.lowbottgames.ph.constitution.data.ReadingPreferences
+import com.lowbottgames.ph.constitution.data.ReadingPreferencesRepository
+import com.lowbottgames.ph.constitution.data.ThemeMode
 import kotlinx.coroutines.flow.StateFlow
 
-class SettingsViewModel(private val textSizeRepository: TextSizeRepository) : ViewModel() {
+class SettingsViewModel(private val repository: ReadingPreferencesRepository) : ViewModel() {
 
-    val textSizes: StateFlow<TextSizes> = textSizeRepository.textSizes
+    val preferences: StateFlow<ReadingPreferences> = repository.preferences
 
-    fun onArticleTextSizeChange(size: Int) = textSizeRepository.setArticleTextSize(size)
+    fun onThemeChange(theme: ThemeMode) = repository.update { it.copy(theme = theme) }
 
-    fun onSectionTextSizeChange(size: Int) = textSizeRepository.setSectionTextSize(size)
+    fun onFontChange(font: ReadingFont) = repository.update { it.copy(font = font) }
+
+    fun onLineSpacingChange(lineSpacing: LineSpacing) =
+        repository.update { it.copy(lineSpacing = lineSpacing) }
+
+    fun onArticleTextSizeChange(size: Int) = repository.update { it.copy(articleTextSize = size) }
+
+    fun onSectionTextSizeChange(size: Int) = repository.update { it.copy(sectionTextSize = size) }
 }

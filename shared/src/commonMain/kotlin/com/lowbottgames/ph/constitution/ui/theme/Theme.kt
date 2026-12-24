@@ -6,6 +6,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.lowbottgames.ph.constitution.data.ThemeMode
+import com.lowbottgames.ph.constitution.platform.SystemBarsAppearance
 
 private val LightColors = lightColorScheme(
     primary = Color(0xFF0061A4),
@@ -69,13 +71,67 @@ private val DarkColors = darkColorScheme(
     surfaceContainerHighest = Color(0xFF32353A),
 )
 
+private val SepiaColors = lightColorScheme(
+    primary = Color(0xFF7A4A12),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFF0D3A8),
+    onPrimaryContainer = Color(0xFF2B1700),
+    secondary = Color(0xFF6B5B45),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFE6D5B4),
+    onSecondaryContainer = Color(0xFF241A08),
+    tertiary = Color(0xFF56642B),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFD5E2A0),
+    onTertiaryContainer = Color(0xFF161F00),
+    background = Color(0xFFF6ECD7),
+    onBackground = Color(0xFF3B2D1C),
+    surface = Color(0xFFF6ECD7),
+    onSurface = Color(0xFF3B2D1C),
+    surfaceVariant = Color(0xFFE8DABD),
+    onSurfaceVariant = Color(0xFF5B4B36),
+    outline = Color(0xFF877660),
+    outlineVariant = Color(0xFFD3C2A3),
+    inverseSurface = Color(0xFF3B2D1C),
+    inverseOnSurface = Color(0xFFF6ECD7),
+    inversePrimary = Color(0xFFEDBD7C),
+    surfaceContainerLowest = Color(0xFFFBF3E2),
+    surfaceContainerLow = Color(0xFFF1E5CC),
+    surfaceContainer = Color(0xFFECDFC4),
+    surfaceContainerHigh = Color(0xFFE6D8BB),
+    surfaceContainerHighest = Color(0xFFE0D1B2),
+)
+
+private val BlackColors = DarkColors.copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF0C0D0F),
+    surfaceContainer = Color(0xFF121316),
+    surfaceContainerHigh = Color(0xFF1B1D20),
+    surfaceContainerHighest = Color(0xFF26282C),
+)
+
 @Composable
 fun ConstitutionTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    theme: ThemeMode = ThemeMode.System,
     content: @Composable () -> Unit,
 ) {
+    val isDark = when (theme) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light, ThemeMode.Sepia -> false
+        ThemeMode.Dark, ThemeMode.Black -> true
+    }
+    SystemBarsAppearance(isDark = isDark, followsSystem = theme == ThemeMode.System)
+
     MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
+        colorScheme = when (theme) {
+            ThemeMode.System -> if (isDark) DarkColors else LightColors
+            ThemeMode.Light -> LightColors
+            ThemeMode.Dark -> DarkColors
+            ThemeMode.Sepia -> SepiaColors
+            ThemeMode.Black -> BlackColors
+        },
         content = content,
     )
 }

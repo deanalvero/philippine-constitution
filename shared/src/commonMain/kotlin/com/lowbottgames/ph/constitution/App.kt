@@ -28,8 +28,9 @@ import philippineconstitution.shared.generated.resources.load_error
 fun App(container: AppContainer) {
     val viewModel = viewModel { AppViewModel(container.constitutionRepository) }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val preferences by container.readingPreferencesRepository.preferences.collectAsStateWithLifecycle()
 
-    ConstitutionTheme {
+    ConstitutionTheme(theme = preferences.theme) {
         Surface(modifier = Modifier.fillMaxSize()) {
             when (val state = uiState) {
                 AppUiState.Loading -> LoadingContent()

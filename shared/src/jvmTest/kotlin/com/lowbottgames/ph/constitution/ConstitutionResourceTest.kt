@@ -2,6 +2,8 @@ package com.lowbottgames.ph.constitution
 
 import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.ConstitutionRepository
+import com.lowbottgames.ph.constitution.data.ContentItem
+import com.lowbottgames.ph.constitution.data.toClauses
 import com.lowbottgames.ph.constitution.data.toContentItems
 import com.lowbottgames.ph.constitution.search.ConstitutionSearch
 import kotlin.test.Test
@@ -75,6 +77,24 @@ class ConstitutionResourceTest {
         assertTrue(idsFor("(").isNotEmpty())
         assertEquals(listOf("article-3-section-1"), idsFor("Article III Section 1"))
         assertEquals(listOf("article-3-section-1"), idsFor("Art. 3   Sec. 1"))
-        assertTrue("article-3-section-1" in idsFor("due  process"))
+        assertEquals("article-3-section-1", idsFor("due  process").first())
+    }
+
+    @Test
+    fun rankedSearchFindsTheExpectedSections() {
+        assertEquals("article-5", idsFor("suffrage").first())
+        assertEquals("article-3-section-4", idsFor("freedom of speech").first())
+        assertEquals("article-2-section-16", idsFor("healthful ecology").first())
+        assertEquals("article-3-section-14", idsFor("presumed innocent").first())
+    }
+
+    @Test
+    fun everyParagraphIsRebuiltFromItsClauses() {
+        constitution.toContentItems().filterIsInstance<ContentItem.SectionBody>().forEach { item ->
+            val paragraphs = item.section.toClauses().map { clause ->
+                listOfNotNull(clause.marker, clause.text).joinToString(" ")
+            }
+            assertEquals(item.section.paragraphs, paragraphs, item.citation)
+        }
     }
 }

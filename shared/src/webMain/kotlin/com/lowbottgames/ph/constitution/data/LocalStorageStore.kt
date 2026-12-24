@@ -10,15 +10,20 @@ private external val localStorage: Storage
 
 class LocalStorageStore : KeyValueStore {
 
-    override fun getInt(key: String, defaultValue: Int): Int = try {
-        localStorage.getItem(key)?.toIntOrNull() ?: defaultValue
+    override fun getInt(key: String, defaultValue: Int): Int =
+        getString(key)?.toIntOrNull() ?: defaultValue
+
+    override fun putInt(key: String, value: Int) = putString(key, value.toString())
+
+    override fun getString(key: String): String? = try {
+        localStorage.getItem(key)
     } catch (_: Throwable) {
-        defaultValue
+        null
     }
 
-    override fun putInt(key: String, value: Int) {
+    override fun putString(key: String, value: String) {
         try {
-            localStorage.setItem(key, value.toString())
+            localStorage.setItem(key, value)
         } catch (_: Throwable) {
             return
         }

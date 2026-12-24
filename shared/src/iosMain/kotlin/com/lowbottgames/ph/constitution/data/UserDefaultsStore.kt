@@ -16,4 +16,10 @@ class UserDefaultsStore(
     override fun putInt(key: String, value: Int) {
         userDefaults.setInteger(value.toLong(), key)
     }
+
+    override fun getString(key: String): String? = userDefaults.stringForKey(key)
+
+    override fun putString(key: String, value: String) {
+        userDefaults.setObject(value, key)
+    }
 }
