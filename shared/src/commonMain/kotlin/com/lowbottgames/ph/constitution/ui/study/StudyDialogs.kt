@@ -13,7 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -23,13 +27,17 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.ReadingPreferences
+import com.lowbottgames.ph.constitution.ui.components.ConfirmationDialog
 import com.lowbottgames.ph.constitution.ui.theme.fontFamily
 import org.jetbrains.compose.resources.stringResource
 import philippineconstitution.shared.generated.resources.Res
 import philippineconstitution.shared.generated.resources.action_cancel
 import philippineconstitution.shared.generated.resources.action_delete
 import philippineconstitution.shared.generated.resources.action_save
+import philippineconstitution.shared.generated.resources.note_discard
+import philippineconstitution.shared.generated.resources.note_discard_title
 import philippineconstitution.shared.generated.resources.note_hint
+import philippineconstitution.shared.generated.resources.note_keep_editing
 import philippineconstitution.shared.generated.resources.section_save_image
 import philippineconstitution.shared.generated.resources.section_share_image
 
@@ -62,11 +70,15 @@ private fun NoteDialog(
 ) {
     val text = rememberTextFieldState(note)
     val focusRequester = remember { FocusRequester() }
+    var isConfirmingDiscard by rememberSaveable { mutableStateOf(false) }
+    val dismiss = {
+        if (text.text.trim().toString() == note) onDismiss() else isConfirmingDiscard = true
+    }
 
     LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = dismiss,
         title = { Text(title) },
         text = {
             OutlinedTextField(
@@ -88,10 +100,20 @@ private fun NoteDialog(
                         Text(stringResource(Res.string.action_delete))
                     }
                 }
-                TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) }
+                TextButton(onClick = dismiss) { Text(stringResource(Res.string.action_cancel)) }
             }
         },
     )
+
+    if (isConfirmingDiscard) {
+        ConfirmationDialog(
+            title = stringResource(Res.string.note_discard_title),
+            confirmLabel = stringResource(Res.string.note_discard),
+            dismissLabel = stringResource(Res.string.note_keep_editing),
+            onConfirm = onDismiss,
+            onDismiss = { isConfirmingDiscard = false },
+        )
+    }
 }
 
 @Composable

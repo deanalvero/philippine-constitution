@@ -24,6 +24,15 @@ class StudyRepository(private val store: KeyValueStore) {
 
     fun removeHighlights(passages: List<Passage>) = update { it.withoutHighlights(passages) }
 
+    fun restoreNote(sectionId: String, text: String) {
+        if (sectionId !in annotations.value.notes) setNote(sectionId, text)
+    }
+
+    fun restoreHighlight(highlight: Highlight) {
+        val isReplaced = annotations.value.highlights.any { it.passage.overlaps(highlight.passage) }
+        if (!isReplaced) addHighlights(listOf(highlight))
+    }
+
     private fun update(transform: (Annotations) -> Annotations) {
         val updated = transform(annotations.value)
         if (updated == annotations.value) return

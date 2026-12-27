@@ -4,19 +4,26 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import com.lowbottgames.ph.constitution.data.Clause
+import com.lowbottgames.ph.constitution.data.CrossReference
 import com.lowbottgames.ph.constitution.data.Highlight
 import com.lowbottgames.ph.constitution.search.SearchMatcher
 import com.lowbottgames.ph.constitution.ui.study.addWordAnnotations
@@ -33,10 +40,15 @@ fun ClauseText(
     matcher: SearchMatcher,
     style: TextStyle,
     modifier: Modifier = Modifier,
+    crossReferences: List<CrossReference> = emptyList(),
+    onCrossReferenceClick: (CrossReference) -> Unit = {},
 ) {
+    val currentOnCrossReferenceClick by rememberUpdatedState(onCrossReferenceClick)
     val colors = MaterialTheme.colorScheme
     val matchStyle = matchStyle()
-    val text = remember(clause, sectionId, paragraph, highlights, matcher, colors) {
+    val text = remember(
+        clause, sectionId, paragraph, highlights, matcher, colors, crossReferences,
+    ) {
         buildAnnotatedString {
             append(clause.text)
             addWordAnnotations(sectionId, paragraph, clause)
@@ -48,6 +60,17 @@ fun ClauseText(
                 )
             }
             matcher.ranges(clause.text).forEach { addStyle(matchStyle, it.first, it.last + 1) }
+            crossReferences.filter { it.paragraph == paragraph }.forEach { reference ->
+                addLink(
+                    clickable = LinkAnnotation.Clickable(
+                        tag = reference.sectionId,
+                        styles = linkStyles(colors),
+                        linkInteractionListener = { currentOnCrossReferenceClick(reference) },
+                    ),
+                    start = reference.range.first - clause.textStart,
+                    end = reference.range.last + 1 - clause.textStart,
+                )
+            }
         }
     }
     val markerWidth = with(LocalDensity.current) { (style.fontSize * MARKER_WIDTH).toDp() }
@@ -93,6 +116,10 @@ private fun matchStyle(): SpanStyle = SpanStyle(
     color = MaterialTheme.colorScheme.onTertiaryContainer,
     background = MaterialTheme.colorScheme.tertiaryContainer,
     fontWeight = FontWeight.Bold,
+)
+
+private fun linkStyles(colors: ColorScheme) = TextLinkStyles(
+    style = SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline),
 )
 
 private fun AnnotatedString.Builder.addClippedStyle(style: SpanStyle, start: Int, end: Int) {

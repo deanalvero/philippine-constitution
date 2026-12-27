@@ -1,5 +1,7 @@
 package com.lowbottgames.ph.constitution.ui
 
+import com.lowbottgames.ph.constitution.data.CrossReference
+import com.lowbottgames.ph.constitution.data.ReadingPosition
 import com.lowbottgames.ph.constitution.testConstitution
 import com.lowbottgames.ph.constitution.ui.components.ParagraphTarget
 import com.lowbottgames.ph.constitution.ui.components.ReaderState
@@ -71,6 +73,33 @@ class ReaderStateTest {
 
         reader.onParagraphFocused()
         assertNull(reader.focusedParagraph)
+    }
+
+    @Test
+    fun goingBackReturnsToWhereTheReferenceWas() {
+        val reference = CrossReference(0, 0..1, "article-3-section-2", targetParagraph = 1)
+        reader.collapseAll("article-9")
+
+        reader.follow(reference, from = ReadingPosition("article-9-b-section-2", offset = 30))
+
+        assertTrue(reader.canGoBack)
+        assertEquals(ReaderTarget("article-3-section-2", paragraph = 1), reader.target)
+
+        reader.goBack()
+
+        assertFalse(reader.canGoBack)
+        assertEquals(ReaderTarget("article-9-b-section-2", offset = 30), reader.target)
+        assertTrue(reader.items.any { it.id == "article-9-b-section-2" })
+    }
+
+    @Test
+    fun openingAnItemForgetsTheWayBack() {
+        val reference = CrossReference(0, 0..1, "article-3-section-2")
+        reader.follow(reference, from = ReadingPosition("article-3-section-1"))
+
+        reader.open("article-9")
+
+        assertFalse(reader.canGoBack)
     }
 
     @Test

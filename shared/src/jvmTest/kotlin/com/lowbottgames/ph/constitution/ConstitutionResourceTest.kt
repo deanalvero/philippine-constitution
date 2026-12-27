@@ -3,9 +3,11 @@ package com.lowbottgames.ph.constitution
 import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.ConstitutionRepository
 import com.lowbottgames.ph.constitution.data.ContentItem
+import com.lowbottgames.ph.constitution.data.CrossReferences
 import com.lowbottgames.ph.constitution.data.toClauses
 import com.lowbottgames.ph.constitution.data.toContentItems
 import com.lowbottgames.ph.constitution.search.ConstitutionSearch
+import com.lowbottgames.ph.constitution.search.searchTopics
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -86,6 +88,61 @@ class ConstitutionResourceTest {
         assertEquals("article-3-section-4", idsFor("freedom of speech").first())
         assertEquals("article-2-section-16", idsFor("healthful ecology").first())
         assertEquals("article-3-section-14", idsFor("presumed innocent").first())
+    }
+
+    @Test
+    fun commonNamesAndMisspellingsFindTheExpectedSections() {
+        mapOf(
+            "eminent domain" to "article-3-section-9",
+            "double jeopardy" to "article-3-section-21",
+            "miranda rights" to "article-3-section-12",
+            "freedom of religion" to "article-3-section-5",
+            "right to privacy" to "article-3-section-3",
+            "comelec" to "article-9-c-section-1-heading",
+            "impeachement" to "article-11-section-3",
+            "habeus corpus" to "article-3-section-15",
+            "Article 6, Section 5, paragraph 2" to "article-6-section-5",
+            "bill of rights sec 3" to "article-3-section-3",
+        ).forEach { (query, expected) -> assertEquals(expected, idsFor(query).first(), query) }
+        assertEquals(1, idsFor("Article 6, Section 5, paragraph 2").size)
+    }
+
+    @Test
+    fun everySearchTopicBelongsToASection() {
+        val ids = constitution.toContentItems().map { it.id }.toSet()
+        assertEquals(emptySet(), searchTopics.keys - ids)
+    }
+
+    @Test
+    fun crossReferencesPointToTheCitedSections() {
+        val items = constitution.toContentItems()
+        val sections = items.filterIsInstance<ContentItem.SectionBody>()
+        val references = CrossReferences(items)
+
+        assertEquals(
+            listOf(
+                "article-3-section-3 -> article-3-section-2",
+                "article-3-section-12 -> article-3-section-17",
+                "article-4-section-2 -> article-4-section-1#3",
+                "article-7-section-10 -> article-6-section-26#1",
+                "article-7-section-10 -> article-6-section-25#3",
+                "article-8-section-2 -> article-8-section-5",
+                "article-10-section-11 -> article-10-section-10",
+                "article-11-section-8 -> article-9-a-section-2",
+                "article-12-section-8 -> article-12-section-7",
+                "article-17-section-4 -> article-17-section-1",
+                "article-17-section-4 -> article-17-section-2",
+                "article-18-section-7 -> article-6-section-5#1",
+                "article-18-section-14 -> article-8-section-15#2",
+                "article-18-section-23 -> article-16-section-11#2",
+            ),
+            sections.flatMap { section ->
+                references.findIn(section).map { reference ->
+                    val paragraph = reference.targetParagraph?.let { "#$it" }.orEmpty()
+                    "${section.id} -> ${reference.sectionId}$paragraph"
+                }
+            },
+        )
     }
 
     @Test

@@ -9,6 +9,7 @@ import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.layout.PaneExpansionState
+import androidx.compose.material3.adaptive.layout.PaneScaffoldDirective
 import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldDestinationItem
 import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldScope
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth
@@ -32,10 +33,10 @@ private const val MEDIUM_LIST_PANE_PROPORTION = 0.4f
 @Composable
 fun rememberListDetailNavigator(
     startsAtDetail: Boolean = false,
+    scaffoldDirective: PaneScaffoldDirective =
+        calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth(currentWindowAdaptiveInfoV2()),
 ): ThreePaneScaffoldNavigator<Nothing> = rememberListDetailPaneScaffoldNavigator(
-    scaffoldDirective = calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth(
-        currentWindowAdaptiveInfoV2(),
-    ),
+    scaffoldDirective = scaffoldDirective,
     initialDestinationHistory = listOfNotNull(
         ThreePaneScaffoldDestinationItem(ListDetailPaneScaffoldRole.List),
         ThreePaneScaffoldDestinationItem<Nothing>(ListDetailPaneScaffoldRole.Detail)

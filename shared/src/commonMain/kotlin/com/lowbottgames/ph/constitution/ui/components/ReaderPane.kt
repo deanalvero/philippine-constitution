@@ -22,7 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.lowbottgames.ph.constitution.data.ContentItem
+import com.lowbottgames.ph.constitution.data.ReadingPosition
 import com.lowbottgames.ph.constitution.data.ReadingPreferences
 import com.lowbottgames.ph.constitution.search.SearchMatcher
 import com.lowbottgames.ph.constitution.ui.study.StudyState
@@ -40,6 +44,9 @@ fun rememberCurrentItem(reader: ReaderState, listState: LazyListState): State<Co
         derivedStateOf { reader.itemAt(listState.firstVisibleItemIndex) }
     }
 
+fun LazyListState.positionIn(reader: ReaderState): ReadingPosition =
+    ReadingPosition(reader.itemAt(firstVisibleItemIndex).id, firstVisibleItemScrollOffset)
+
 @Composable
 fun ReaderTargetEffect(
     reader: ReaderState,
@@ -50,7 +57,7 @@ fun ReaderTargetEffect(
 
     LaunchedEffect(reader, listState, reader.target) {
         val target = reader.target ?: return@LaunchedEffect
-        listState.requestScrollToItem(reader.indexOf(target.itemId))
+        listState.requestScrollToItem(reader.indexOf(target.itemId), target.offset)
         currentOnTarget()
         reader.onTargetReached()
     }
@@ -74,6 +81,12 @@ fun ReaderPane(
     val currentItem by rememberCurrentItem(reader, listState)
     val article = currentItem.article
 
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = reader.canGoBack,
+        onBackCompleted = reader::goBack,
+    )
+
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -84,7 +97,11 @@ fun ReaderPane(
                         Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
-                navigationIcon = { if (showBackButton) BackButton(onClick = onBackClick) },
+                navigationIcon = {
+                    if (showBackButton || reader.canGoBack) {
+                        BackButton(onClick = if (reader.canGoBack) reader::goBack else onBackClick)
+                    }
+                },
                 actions = {
                     CollapseAllButton(
                         isEverythingCollapsed = reader.isEverythingCollapsed,

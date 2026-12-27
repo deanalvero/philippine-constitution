@@ -1,7 +1,12 @@
 package com.lowbottgames.ph.constitution.ui.saved
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi
+import androidx.lifecycle.viewmodel.compose.saveable
 import com.lowbottgames.ph.constitution.data.Annotations
 import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.data.ContentItem
@@ -10,6 +15,7 @@ import com.lowbottgames.ph.constitution.data.StudyRepository
 import com.lowbottgames.ph.constitution.data.citationFor
 import com.lowbottgames.ph.constitution.data.textIn
 import com.lowbottgames.ph.constitution.data.toContentItems
+import com.lowbottgames.ph.constitution.ui.components.ReaderState
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -49,11 +55,16 @@ data class SavedUiState(
     val bookmarks: List<SavedEntry.Bookmark>,
     val highlights: List<SavedEntry.HighlightedText>,
     val notes: List<SavedEntry.Note>,
-)
+) {
+    fun find(entryId: String): SavedEntry? =
+        (bookmarks + highlights + notes).find { it.id == entryId }
+}
 
+@OptIn(SavedStateHandleSaveableApi::class)
 class SavedViewModel(
     constitution: Constitution,
     private val repository: StudyRepository,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     private val sections =
@@ -67,6 +78,25 @@ class SavedViewModel(
             initialValue = createUiState(repository.annotations.value),
         )
 
+    private val openedEntry: MutableState<String?> =
+        savedStateHandle.saveable(key = "openedEntryId") { mutableStateOf(null) }
+    val openedEntryId: String?
+        get() = openedEntry.value
+
+    val reader = ReaderState(constitution)
+
+    init {
+        openedEntryId?.let { uiState.value.find(it) }?.let(::onEntryClick)
+    }
+
+    fun onEntryClick(entry: SavedEntry) {
+        openedEntry.value = entry.id
+        reader.open(
+            itemId = entry.item.id,
+            paragraph = (entry as? SavedEntry.HighlightedText)?.highlight?.passage?.paragraph,
+        )
+    }
+
     fun delete(entry: SavedEntry) = when (entry) {
         is SavedEntry.Bookmark -> repository.setBookmarked(entry.item.id, bookmarked = false)
         is SavedEntry.HighlightedText -> repository.removeHighlights(listOf(entry.highlight.passage))
@@ -75,8 +105,8 @@ class SavedViewModel(
 
     fun restore(entry: SavedEntry) = when (entry) {
         is SavedEntry.Bookmark -> repository.setBookmarked(entry.item.id, bookmarked = true)
-        is SavedEntry.HighlightedText -> repository.addHighlights(listOf(entry.highlight))
-        is SavedEntry.Note -> repository.setNote(entry.item.id, entry.text)
+        is SavedEntry.HighlightedText -> repository.restoreHighlight(entry.highlight)
+        is SavedEntry.Note -> repository.restoreNote(entry.item.id, entry.text)
     }
 
     private fun createUiState(annotations: Annotations) = SavedUiState(

@@ -70,6 +70,7 @@ class StudyState(
 
     fun saveNote(item: ContentItem.SectionBody, text: String) {
         viewModel.saveNote(item.id, text)
+        dismissMessage()
         closeDialog()
     }
 

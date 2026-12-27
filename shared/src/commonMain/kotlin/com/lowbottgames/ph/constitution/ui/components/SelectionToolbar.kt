@@ -3,11 +3,14 @@ package com.lowbottgames.ph.constitution.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +40,8 @@ import philippineconstitution.shared.generated.resources.section_copy
 import philippineconstitution.shared.generated.resources.section_highlight_remove
 import philippineconstitution.shared.generated.resources.section_share
 
+private val ToolbarShape = RoundedCornerShape(32.dp)
+
 @Composable
 fun SelectionToolbar(
     hasHighlights: Boolean,
@@ -49,34 +54,41 @@ fun SelectionToolbar(
 ) {
     Surface(
         modifier = modifier,
-        shape = CircleShape,
+        shape = ToolbarShape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shadowElevation = 3.dp,
     ) {
-        Row(modifier = Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            HighlightColor.entries.forEach { color ->
-                HighlightColorButton(color = color, onClick = { onHighlightClick(color) })
-            }
-            if (hasHighlights) {
-                IconButton(onClick = onRemoveHighlightClick) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_highlight_remove),
-                        contentDescription = stringResource(Res.string.section_highlight_remove),
-                    )
+        FlowRow(
+            modifier = Modifier.padding(8.dp),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                HighlightColor.entries.forEach { color ->
+                    HighlightColorButton(color = color, onClick = { onHighlightClick(color) })
                 }
             }
-            IconButton(onClick = onCopyClick) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_copy),
-                    contentDescription = stringResource(Res.string.section_copy),
-                )
-            }
-            if (canShareText) {
-                IconButton(onClick = onShareClick) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (hasHighlights) {
+                    IconButton(onClick = onRemoveHighlightClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_highlight_remove),
+                            contentDescription = stringResource(Res.string.section_highlight_remove),
+                        )
+                    }
+                }
+                IconButton(onClick = onCopyClick) {
                     Icon(
-                        painter = painterResource(Res.drawable.ic_share),
-                        contentDescription = stringResource(Res.string.section_share),
+                        painter = painterResource(Res.drawable.ic_copy),
+                        contentDescription = stringResource(Res.string.section_copy),
                     )
+                }
+                if (canShareText) {
+                    IconButton(onClick = onShareClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_share),
+                            contentDescription = stringResource(Res.string.section_share),
+                        )
+                    }
                 }
             }
         }

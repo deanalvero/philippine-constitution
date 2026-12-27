@@ -29,8 +29,6 @@ import com.lowbottgames.ph.constitution.AppContainer
 import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.ui.quiz.QuizScreen
 import com.lowbottgames.ph.constitution.ui.read.ReadScreen
-import com.lowbottgames.ph.constitution.ui.read.ReadViewModel
-import com.lowbottgames.ph.constitution.ui.saved.SavedEntry
 import com.lowbottgames.ph.constitution.ui.saved.SavedScreen
 import com.lowbottgames.ph.constitution.ui.search.SearchScreen
 import com.lowbottgames.ph.constitution.ui.settings.SettingsScreen
@@ -72,17 +70,10 @@ fun MainScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val viewModel = viewModel { MainViewModel(container.readingPreferencesRepository) }
-    val readViewModel = viewModel {
-        ReadViewModel(constitution, container.readingProgressRepository)
-    }
     val studyViewModel = viewModel { StudyViewModel(constitution, container.studyRepository) }
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val study = rememberStudyState(studyViewModel, container.shareService, snackbarHostState)
     val onZoom = remember(viewModel) { viewModel::onZoom }
-    val openInReader = { itemId: String, paragraph: Int? ->
-        readViewModel.reader.open(itemId, paragraph)
-        destination = Destination.Read
-    }
 
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
@@ -108,7 +99,7 @@ fun MainScreen(
                 when (destination) {
                     Destination.Read -> ReadScreen(
                         constitution = constitution,
-                        viewModel = readViewModel,
+                        readingProgressRepository = container.readingProgressRepository,
                         preferences = preferences,
                         study = study,
                         onZoom = onZoom,
@@ -124,19 +115,18 @@ fun MainScreen(
                         constitution = constitution,
                         studyRepository = container.studyRepository,
                         preferences = preferences,
+                        study = study,
                         snackbarHostState = snackbarHostState,
                         snackbarScope = scope,
-                        onEntryClick = { entry ->
-                            openInReader(
-                                entry.item.id,
-                                (entry as? SavedEntry.HighlightedText)?.highlight?.passage?.paragraph,
-                            )
-                        },
+                        onZoom = onZoom,
                     )
                     Destination.Quiz -> QuizScreen(
                         constitution = constitution,
-                        repository = container.quizRepository,
-                        onReadClick = { sectionId -> openInReader(sectionId, null) },
+                        quizRepository = container.quizRepository,
+                        quizProgressRepository = container.quizProgressRepository,
+                        preferences = preferences,
+                        study = study,
+                        onZoom = onZoom,
                     )
                     Destination.Settings ->
                         SettingsScreen(container.readingPreferencesRepository, container.appInfo)

@@ -17,6 +17,7 @@ import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.RecentSearchesRepository
+import com.lowbottgames.ph.constitution.data.paragraphAt
 import com.lowbottgames.ph.constitution.search.ConstitutionSearch
 import com.lowbottgames.ph.constitution.search.SearchMatcher
 import com.lowbottgames.ph.constitution.search.SearchResults
@@ -41,6 +42,8 @@ data class SearchUiState(
     val results: List<SearchResult> = emptyList(),
     val matcher: SearchMatcher = SearchMatcher.None,
     val isPartialMatch: Boolean = false,
+    val correctedQuery: String? = null,
+    val citedParagraph: String? = null,
     val filters: List<ArticleFilter> = emptyList(),
 ) {
     val isFiltered: Boolean
@@ -48,9 +51,9 @@ data class SearchUiState(
 
     fun firstMatchingParagraph(itemId: String): Int? {
         val item = results.find { it.item.id == itemId }?.item as? ContentItem.SectionBody
-        return item?.section?.paragraphs
-            ?.indexOfFirst { matcher.ranges(it).isNotEmpty() }
-            ?.takeIf { it >= 0 }
+        val section = item?.section ?: return null
+        return citedParagraph?.let(section::paragraphAt)
+            ?: section.paragraphs.indexOfFirst { matcher.ranges(it).isNotEmpty() }.takeIf { it >= 0 }
     }
 }
 
@@ -137,19 +140,21 @@ class SearchViewModel(
             query = results.query,
             results = results.items
                 .filter { articleIds.isEmpty() || it.article.id in articleIds }
-                .map { SearchResult(it, results.matcher.snippetOf(it.texts)) },
+                .map { SearchResult(it, results.matcher.snippetOf(it.textsFrom(results.citedParagraph))) },
             matcher = results.matcher,
             isPartialMatch = results.isPartialMatch,
+            correctedQuery = results.correctedQuery,
+            citedParagraph = results.citedParagraph,
             filters = articles.map { article ->
                 ArticleFilter(article, counts[article] ?: 0, article.id in articleIds)
             },
         )
     }
 
-    private val ContentItem.texts: List<String>
-        get() = when (this) {
-            is ContentItem.ArticleHeader -> listOf(article.title.orEmpty())
-            is ContentItem.GroupHeader -> listOf(label)
-            is ContentItem.SectionBody -> section.paragraphs
-        }
+    private fun ContentItem.textsFrom(paragraph: String?): List<String> = when (this) {
+        is ContentItem.ArticleHeader -> listOf(article.title.orEmpty())
+        is ContentItem.GroupHeader -> listOf(label)
+        is ContentItem.SectionBody ->
+            section.paragraphs.drop(paragraph?.let(section::paragraphAt) ?: 0)
+    }
 }

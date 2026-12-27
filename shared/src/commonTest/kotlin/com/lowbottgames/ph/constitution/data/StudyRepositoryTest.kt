@@ -42,6 +42,31 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun restoringANoteKeepsANewerOne() {
+        repository.setNote("article-3-section-1", "New")
+        repository.restoreNote("article-3-section-1", "Old")
+        repository.restoreNote("article-3-section-2", "Old")
+
+        assertEquals(
+            mapOf("article-3-section-1" to "New", "article-3-section-2" to "Old"),
+            repository.annotations.value.notes,
+        )
+    }
+
+    @Test
+    fun restoringAHighlightKeepsANewerOne() {
+        highlight(0..10, HighlightColor.Green)
+
+        repository.restoreHighlight(Highlight(passage(5, 20), HighlightColor.Pink))
+        repository.restoreHighlight(Highlight(passage(20, 30), HighlightColor.Blue))
+
+        assertEquals(
+            listOf(Triple(0, 10, HighlightColor.Green), Triple(20, 30, HighlightColor.Blue)),
+            highlights(),
+        )
+    }
+
+    @Test
     fun overlappingHighlightsOfOneColorAreMerged() {
         highlight(0..10)
         highlight(20..30)

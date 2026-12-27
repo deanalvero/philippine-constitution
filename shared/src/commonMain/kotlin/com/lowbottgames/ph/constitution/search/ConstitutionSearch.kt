@@ -4,6 +4,7 @@ import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.toContentItems
+import kotlin.math.abs
 import kotlin.math.ln
 
 data class SearchResults(
@@ -11,6 +12,8 @@ data class SearchResults(
     val items: List<ContentItem> = emptyList(),
     val matcher: SearchMatcher = SearchMatcher.None,
     val isPartialMatch: Boolean = false,
+    val correctedQuery: String? = null,
+    val citedParagraph: String? = null,
 )
 
 class ConstitutionSearch(constitution: Constitution) {
@@ -19,6 +22,9 @@ class ConstitutionSearch(constitution: Constitution) {
 
     private val documents = constitution.toContentItems().map(::SearchDocument)
     private val averageLength = documents.map { it.length }.average()
+    private val vocabulary: Map<String, Int> = documents.flatMap { it.vocabulary }
+        .groupingBy { it }
+        .eachCount()
 
     fun search(query: String): SearchResults {
         val text = query.normalized()
@@ -26,10 +32,13 @@ class ConstitutionSearch(constitution: Constitution) {
 
         Citation.parse(text)?.let { citation ->
             val items = documents.map { it.item }.filter(citation::matches)
-            if (items.isNotEmpty() || !citation.isShorthand) return SearchResults(query, items)
+            if (items.isNotEmpty() || citation.isCertain) {
+                return SearchResults(query, items, citedParagraph = citation.paragraph)
+            }
         }
 
-        val matcher = text.toSearchMatcher()
+        val correctedText = text.replaceLooseWords(::correctionFor)
+        val matcher = correctedText.withoutAbbreviations().toSearchMatcher()
         if (matcher.literal != null) {
             return SearchResults(
                 query = query,
@@ -51,7 +60,27 @@ class ConstitutionSearch(constitution: Constitution) {
             items = matches.rankedBy(matcher),
             matcher = matcher,
             isPartialMatch = isPartialMatch && matches.isNotEmpty(),
+            correctedQuery = correctedText.takeIf { it != text },
         )
+    }
+
+    private fun correctionFor(word: String): String? {
+        val maxDistance = when (word.length) {
+            in 0..<MIN_CORRECTED_LENGTH -> return null
+            in MIN_CORRECTED_LENGTH..<LONG_WORD_LENGTH -> 1
+            else -> 2
+        }
+        val term = SearchTerm(word)
+        if (word in abbreviations || documents.any { it.matches(term) }) return null
+
+        return vocabulary.entries
+            .filter { (candidate, _) ->
+                candidate.first() == word.first() && abs(candidate.length - word.length) <= maxDistance
+            }
+            .map { (candidate, count) -> Triple(candidate, editDistance(word, candidate), count) }
+            .filter { (_, distance, _) -> distance <= maxDistance }
+            .minWithOrNull(compareBy({ it.second }, { -it.third }))
+            ?.first
     }
 
     private fun List<SearchDocument>.rankedBy(matcher: SearchMatcher): List<ContentItem> {
@@ -83,6 +112,8 @@ class ConstitutionSearch(constitution: Constitution) {
         const val SATURATION = 1.2
         const val LENGTH_INFLUENCE = 0.5
         const val PHRASE_BOOST = 2.0
+        const val MIN_CORRECTED_LENGTH = 4
+        const val LONG_WORD_LENGTH = 9
     }
 }
 
@@ -96,19 +127,27 @@ private class SearchDocument(val item: ContentItem) {
     private val fields: List<List<String>> = texts.map { it.words() }
     private val citation: List<String> =
         if (item is ContentItem.SectionBody) item.citation.words() else emptyList()
+    private val topics: List<List<String>> = searchTopics[item.id].orEmpty().map { it.words() }
+    private val commission: List<String> = (item as? ContentItem.SectionBody)?.group
+        ?.takeIf { it.code != null }?.heading?.words().orEmpty()
+    private val searchableFields: List<List<String>> = fields + topics + listOf(commission)
     private val fieldWeight = if (item is ContentItem.SectionBody) 1.0 else HEADING_WEIGHT
 
     val length: Int = fields.sumOf { it.size }
 
+    val vocabulary: Set<String> = (fields + topics).flatten().toSet()
+
     fun matches(term: SearchTerm): Boolean =
-        citation.any(term::matches) || fields.any { it.any(term::matches) }
+        citation.any(term::matches) || searchableFields.any { it.any(term::matches) }
 
     fun frequency(term: SearchTerm): Double =
         fieldWeight * fields.sumOf { field -> field.sumOf(term::weight) } +
+            TOPIC_WEIGHT * topics.sumOf { topic -> topic.sumOf(term::weight) } +
+            COMMISSION_WEIGHT * commission.sumOf(term::weight) +
             citation.sumOf(term::weight)
 
     fun contains(phrase: List<SearchTerm>): Boolean =
-        phrase.isNotEmpty() && fields.any { it.indicesOf(phrase).isNotEmpty() }
+        phrase.isNotEmpty() && searchableFields.any { it.indicesOf(phrase).isNotEmpty() }
 
     fun contains(matcher: SearchMatcher): Boolean = texts.any { matcher.ranges(it).isNotEmpty() }
 
@@ -116,5 +155,7 @@ private class SearchDocument(val item: ContentItem) {
 
     private companion object {
         const val HEADING_WEIGHT = 2.0
+        const val TOPIC_WEIGHT = 2.0
+        const val COMMISSION_WEIGHT = 0.5
     }
 }

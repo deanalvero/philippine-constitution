@@ -3,13 +3,17 @@ package com.lowbottgames.ph.constitution.ui.components
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.lowbottgames.ph.constitution.data.Constitution
 import com.lowbottgames.ph.constitution.data.ContentItem
+import com.lowbottgames.ph.constitution.data.CrossReference
+import com.lowbottgames.ph.constitution.data.CrossReferences
+import com.lowbottgames.ph.constitution.data.ReadingPosition
 import com.lowbottgames.ph.constitution.data.toContentItems
 
-data class ReaderTarget(val itemId: String, val paragraph: Int? = null)
+data class ReaderTarget(val itemId: String, val paragraph: Int? = null, val offset: Int = 0)
 
 data class ParagraphTarget(val sectionId: String, val paragraph: Int)
 
@@ -22,6 +26,8 @@ class ReaderState(
     private val allItems = constitution.toContentItems()
     private val articleIds = constitution.articles.map { it.id }.toSet()
     private val articleIdsByItem = allItems.associate { it.id to it.article.id }
+    private val crossReferences = CrossReferences(allItems)
+    private val history = mutableStateListOf<ReadingPosition>()
 
     var collapsedArticleIds: Set<String> by mutableStateOf(collapsedArticleIds)
         private set
@@ -38,6 +44,9 @@ class ReaderState(
         }
     }
 
+    val canGoBack: Boolean
+        get() = history.isNotEmpty()
+
     val isEverythingCollapsed: Boolean
         get() = collapsedArticleIds.containsAll(articleIds)
 
@@ -46,6 +55,9 @@ class ReaderState(
     fun indexOf(itemId: String): Int = items.indexOfFirst { it.id == itemId }.coerceAtLeast(0)
 
     fun articleIdOf(itemId: String): String? = articleIdsByItem[itemId]
+
+    fun crossReferencesIn(item: ContentItem.SectionBody): List<CrossReference> =
+        crossReferences.findIn(item)
 
     fun toggleArticle(articleId: String) = setCollapsed(
         if (articleId in collapsedArticleIds) {
@@ -57,18 +69,27 @@ class ReaderState(
 
     fun collapseAll(currentArticleId: String) {
         setCollapsed(articleIds)
-        moveTo(ReaderTarget(currentArticleId))
+        scrollTo(ReaderTarget(currentArticleId))
     }
 
     fun expandAll(currentArticleId: String) {
         setCollapsed(emptySet())
-        moveTo(ReaderTarget(currentArticleId))
+        scrollTo(ReaderTarget(currentArticleId))
     }
 
     fun open(itemId: String, paragraph: Int? = null) {
-        val articleId = articleIdOf(itemId) ?: return
-        setCollapsed(collapsedArticleIds - articleId)
+        history.clear()
         moveTo(ReaderTarget(itemId, paragraph))
+    }
+
+    fun follow(reference: CrossReference, from: ReadingPosition) {
+        history += from
+        moveTo(ReaderTarget(reference.sectionId, reference.targetParagraph))
+    }
+
+    fun goBack() {
+        val position = history.removeLastOrNull() ?: return
+        moveTo(ReaderTarget(position.itemId, offset = position.offset))
     }
 
     fun onTargetReached() {
@@ -83,6 +104,12 @@ class ReaderState(
     }
 
     private fun moveTo(newTarget: ReaderTarget) {
+        val articleId = articleIdOf(newTarget.itemId) ?: return
+        setCollapsed(collapsedArticleIds - articleId)
+        scrollTo(newTarget)
+    }
+
+    private fun scrollTo(newTarget: ReaderTarget) {
         focusedParagraph = null
         target = newTarget
     }

@@ -4,6 +4,7 @@ import com.lowbottgames.ph.constitution.testConstitution
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ConstitutionSearchTest {
@@ -89,7 +90,64 @@ class ConstitutionSearchTest {
     @Test
     fun articleTitlesAndGroupHeadingsAreSearchable() {
         assertEquals(listOf("article-3"), idsFor("bill of rights"))
-        assertEquals(listOf("article-9-a-section-1-heading"), idsFor("common provisions"))
+        assertEquals(
+            listOf("article-9-a-section-1-heading", "article-9-a-section-1"),
+            idsFor("common provisions"),
+        )
+    }
+
+    @Test
+    fun citationsCanNameAParagraph() {
+        listOf(
+            "Article 3, Section 2, paragraph 2",
+            "Section 2 Article 3 paragraph 2",
+            "paragraph (2), Section 2 of Article III",
+            "par. 2, sec. 2, art. III",
+            "Art. III Sec. 2(2)",
+        ).forEach {
+            val results = search.search(it)
+            assertEquals(listOf("article-3-section-2"), results.items.map { item -> item.id }, it)
+            assertEquals("(2)", results.citedParagraph, it)
+        }
+    }
+
+    @Test
+    fun citationsCanUseTheTitleOfAnArticle() {
+        assertEquals(listOf("article-3-section-1"), idsFor("bill of rights sec 1"))
+        assertEquals(listOf("article-3-section-1"), idsFor("Section 1 of the Bill of Rights"))
+        assertEquals(emptyList(), idsFor("unicorn sec 1").filter { it == "article-3" })
+    }
+
+    @Test
+    fun commonNamesFindTheirSection() {
+        assertEquals(listOf("article-3-section-1"), idsFor("due process").take(1))
+        assertEquals("article-3-section-2", idsFor("illegal search").first())
+    }
+
+    @Test
+    fun abbreviationsAreExpanded() {
+        assertEquals("article-9-b-section-1-heading", idsFor("csc").first())
+        assertEquals(idsFor("\"civil service commission\""), idsFor("CSC"))
+    }
+
+    @Test
+    fun misspelledWordsAreCorrected() {
+        val results = search.search("Comission provisoins")
+
+        assertEquals("commission provisions", results.correctedQuery)
+        assertEquals(listOf("article-9-a-section-1"), results.items.map { it.id })
+        assertNull(search.search("commission").correctedQuery)
+        assertNull(search.search("depriv").correctedQuery)
+        assertNull(search.search("\"comission\"").correctedQuery)
+    }
+
+    @Test
+    fun editDistanceCountsSwappedLettersOnce() {
+        assertEquals(0, editDistance("law", "law"))
+        assertEquals(1, editDistance("impeachement", "impeachment"))
+        assertEquals(1, editDistance("habeus", "habeas"))
+        assertEquals(1, editDistance("sufrfage", "suffrage"))
+        assertEquals(3, editDistance("", "law"))
     }
 
     @Test

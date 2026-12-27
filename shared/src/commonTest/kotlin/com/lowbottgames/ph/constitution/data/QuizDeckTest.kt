@@ -4,6 +4,7 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class QuizDeckTest {
@@ -17,29 +18,34 @@ class QuizDeckTest {
         )
     }
 
+    private fun deck(seed: Int, questions: List<QuizQuestion> = this.questions) =
+        QuizDeck(Random(seed)) { questions }
+
+    private fun QuizDeck.nextQuestion(): QuizQuestion = checkNotNull(next())
+
     @Test
     fun everyQuestionIsShownBeforeAnyRepeats() {
-        val deck = QuizDeck(questions, Random(1))
+        val deck = deck(seed = 1)
 
         repeat(20) {
-            val round = List(questions.size) { deck.next().question }
+            val round = List(questions.size) { deck.nextQuestion().question }
             assertEquals(questions.map { it.question }.toSet(), round.toSet())
         }
     }
 
     @Test
     fun theSameQuestionIsNeverShownTwiceInARow() {
-        val deck = QuizDeck(questions, Random(2))
+        val deck = deck(seed = 2)
 
-        List(200) { deck.next().question }
+        List(200) { deck.nextQuestion().question }
             .zipWithNext()
             .forEach { (current, next) -> assertNotEquals(current, next) }
     }
 
     @Test
     fun choicesAreShownInDifferentOrders() {
-        val deck = QuizDeck(questions, Random(3))
-        val orders = List(200) { deck.next().choices }
+        val deck = deck(seed = 3)
+        val orders = List(200) { deck.nextQuestion().choices }
 
         orders.forEach { assertEquals(setOf("A", "B", "C", "D"), it.toSet()) }
         assertTrue(orders.toSet().size > 20)
@@ -48,8 +54,19 @@ class QuizDeckTest {
 
     @Test
     fun aSingleQuestionCanRepeat() {
-        val deck = QuizDeck(questions.take(1))
+        val deck = deck(seed = 4, questions = questions.take(1))
 
-        assertEquals(deck.next().question, deck.next().question)
+        assertEquals(deck.nextQuestion().question, deck.nextQuestion().question)
+    }
+
+    @Test
+    fun questionsAreChosenAgainForEveryRound() {
+        val available = questions.take(2).toMutableList()
+        val deck = QuizDeck(Random(5)) { available }
+        repeat(2) { deck.next() }
+
+        available.clear()
+
+        assertNull(deck.next())
     }
 }

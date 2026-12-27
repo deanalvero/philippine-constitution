@@ -31,6 +31,9 @@
     <string name="highlight_blue">Highlight blue</string>
     <string name="highlight_pink">Highlight pink</string>
     <string name="note_hint">Your note</string>
+    <string name="note_discard_title">Discard your changes?</string>
+    <string name="note_discard">Discard</string>
+    <string name="note_keep_editing">Keep editing</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>
@@ -44,12 +47,14 @@
     <string name="saved_empty_bookmarks">Tap the bookmark on any section to keep it here.</string>
     <string name="saved_empty_highlights">Select text while reading, then pick a color to keep it here.</string>
     <string name="saved_empty_notes">Add a note from the menu on any section to keep it here.</string>
+    <string name="saved_select_item">Select an item to read it here</string>
     <plurals name="search_result_count">
         <item quantity="one">%1$d result</item>
         <item quantity="other">%1$d results</item>
     </plurals>
     <string name="search_partial_match">No section has all of these words. Showing the closest matches.</string>
-    <string name="search_article_filter">%1$s · %2$d</string>
+    <string name="filter_count">%1$s · %2$d</string>
+    <string name="search_corrected">Showing results for “%1$s”</string>
     <string name="search_clear_filter">Search all articles</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_recent_clear">Clear all</string>
@@ -67,6 +72,14 @@
     <string name="quiz_incorrect">Incorrect</string>
     <string name="quiz_read_section">Read %1$s</string>
     <string name="quiz_next">Next question</string>
+    <string name="quiz_score">%1$d of %2$d correct</string>
+    <string name="quiz_practice_all">All</string>
+    <string name="quiz_practice_missed">Missed</string>
+    <string name="quiz_missed_empty">No missed questions. The ones you get wrong will appear here.</string>
+    <string name="quiz_reset">Reset score</string>
+    <string name="quiz_reset_title">Reset your score?</string>
+    <string name="quiz_reset_message">This also clears your missed questions.</string>
+    <string name="quiz_reset_confirm">Reset</string>
     <string name="settings_reading">Reading</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">System</string>

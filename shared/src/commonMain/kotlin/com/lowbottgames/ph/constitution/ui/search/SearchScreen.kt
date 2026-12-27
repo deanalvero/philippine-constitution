@@ -74,11 +74,12 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import philippineconstitution.shared.generated.resources.Res
 import philippineconstitution.shared.generated.resources.action_clear
+import philippineconstitution.shared.generated.resources.filter_count
 import philippineconstitution.shared.generated.resources.ic_close
 import philippineconstitution.shared.generated.resources.ic_history
 import philippineconstitution.shared.generated.resources.ic_search
-import philippineconstitution.shared.generated.resources.search_article_filter
 import philippineconstitution.shared.generated.resources.search_clear_filter
+import philippineconstitution.shared.generated.resources.search_corrected
 import philippineconstitution.shared.generated.resources.search_empty
 import philippineconstitution.shared.generated.resources.search_hint
 import philippineconstitution.shared.generated.resources.search_no_results
@@ -332,7 +333,11 @@ private fun SearchResultList(
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize(), state = listState) {
                 item(key = "count") {
-                    ResultCount(uiState.results.size, uiState.isPartialMatch)
+                    ResultCount(
+                        count = uiState.results.size,
+                        isPartialMatch = uiState.isPartialMatch,
+                        correctedQuery = uiState.correctedQuery,
+                    )
                 }
                 items(
                     items = uiState.results,
@@ -371,7 +376,7 @@ private fun ArticleFilters(
                 label = {
                     Text(
                         stringResource(
-                            Res.string.search_article_filter,
+                            Res.string.filter_count,
                             filter.article.label,
                             filter.resultCount,
                         ),
@@ -383,7 +388,12 @@ private fun ArticleFilters(
 }
 
 @Composable
-private fun ResultCount(count: Int, isPartialMatch: Boolean, modifier: Modifier = Modifier) {
+private fun ResultCount(
+    count: Int,
+    isPartialMatch: Boolean,
+    correctedQuery: String?,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -395,6 +405,13 @@ private fun ResultCount(count: Int, isPartialMatch: Boolean, modifier: Modifier 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelLarge,
         )
+        correctedQuery?.let {
+            Text(
+                text = stringResource(Res.string.search_corrected, it),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         if (isPartialMatch) {
             Text(
                 text = stringResource(Res.string.search_partial_match),

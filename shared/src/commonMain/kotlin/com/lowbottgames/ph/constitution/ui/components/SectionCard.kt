@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.lowbottgames.ph.constitution.data.ContentItem
+import com.lowbottgames.ph.constitution.data.CrossReference
 import com.lowbottgames.ph.constitution.data.Highlight
 import com.lowbottgames.ph.constitution.data.HighlightColor
 import com.lowbottgames.ph.constitution.data.Passage
@@ -78,6 +79,8 @@ fun SectionCard(
     matcher: SearchMatcher = SearchMatcher.None,
     focusedParagraph: Int? = null,
     onParagraphFocused: () -> Unit = {},
+    crossReferences: List<CrossReference> = emptyList(),
+    onCrossReferenceClick: (CrossReference) -> Unit = {},
 ) {
     val clauses = remember(item) { item.section.toClauses() }
     val style = sectionTextStyle(preferences)
@@ -129,6 +132,8 @@ fun SectionCard(
                     highlights = highlights,
                     matcher = matcher,
                     style = style,
+                    crossReferences = crossReferences,
+                    onCrossReferenceClick = onCrossReferenceClick,
                     modifier = if (index == focusedParagraph) {
                         Modifier.bringIntoViewOnce(onParagraphFocused)
                     } else {

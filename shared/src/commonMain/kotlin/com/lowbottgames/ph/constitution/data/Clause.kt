@@ -10,6 +10,9 @@ data class Clause(
 
 private val markerPattern = Regex("""^(\((?:\d{1,2}|[a-z])\))\s+""")
 
+fun Section.paragraphAt(reference: String): Int? =
+    toClauses().indexOfFirst { it.reference == reference }.takeIf { it >= 0 }
+
 fun Section.toClauses(): List<Clause> {
     val markers = paragraphs.map { markerPattern.find(it)?.groupValues?.get(1) }
     var numberedMarker: String? = null

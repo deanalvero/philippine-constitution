@@ -87,6 +87,12 @@ fun ContentList(
                             focusedParagraph = reader.focusedParagraph
                                 ?.takeIf { it.sectionId == item.id }?.paragraph,
                             onParagraphFocused = reader::onParagraphFocused,
+                            crossReferences = remember(reader, item) {
+                                reader.crossReferencesIn(item)
+                            },
+                            onCrossReferenceClick = {
+                                reader.follow(it, from = state.positionIn(reader))
+                            },
                         )
                     }
                 }

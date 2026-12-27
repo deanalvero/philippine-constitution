@@ -23,15 +23,18 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lowbottgames.ph.constitution.data.Article
 import com.lowbottgames.ph.constitution.data.Constitution
-import com.lowbottgames.ph.constitution.data.ContentItem
 import com.lowbottgames.ph.constitution.data.ReadingPosition
 import com.lowbottgames.ph.constitution.data.ReadingPreferences
+import com.lowbottgames.ph.constitution.data.ReadingProgressRepository
 import com.lowbottgames.ph.constitution.ui.components.ListDetailLayout
 import com.lowbottgames.ph.constitution.ui.components.ReaderPane
+import com.lowbottgames.ph.constitution.ui.components.ReaderState
 import com.lowbottgames.ph.constitution.ui.components.ReaderTargetEffect
 import com.lowbottgames.ph.constitution.ui.components.isSinglePane
+import com.lowbottgames.ph.constitution.ui.components.positionIn
 import com.lowbottgames.ph.constitution.ui.components.rememberCurrentItem
 import com.lowbottgames.ph.constitution.ui.components.rememberListDetailNavigator
 import com.lowbottgames.ph.constitution.ui.study.StudyState
@@ -47,11 +50,14 @@ import philippineconstitution.shared.generated.resources.app_name
 @Composable
 fun ReadScreen(
     constitution: Constitution,
-    viewModel: ReadViewModel,
+    readingProgressRepository: ReadingProgressRepository,
     preferences: ReadingPreferences,
     study: StudyState,
     onZoom: (Float) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: ReadViewModel = viewModel {
+        ReadViewModel(constitution, readingProgressRepository)
+    },
 ) {
     val reader = viewModel.reader
     val initialPosition = remember(viewModel) { viewModel.savedPosition }
@@ -71,7 +77,7 @@ fun ReadScreen(
         },
     )
 
-    SavePositionEffect(listState, { currentItem }, viewModel::onPositionChange)
+    SavePositionEffect(reader, listState, viewModel::onPositionChange)
 
     ListDetailLayout(
         navigator = navigator,
@@ -99,14 +105,12 @@ fun ReadScreen(
 
 @Composable
 private fun SavePositionEffect(
+    reader: ReaderState,
     listState: LazyListState,
-    currentItem: () -> ContentItem,
     onPositionChange: (ReadingPosition) -> Unit,
 ) {
     val currentOnPositionChange by rememberUpdatedState(onPositionChange)
-    val currentPosition = {
-        ReadingPosition(currentItem().id, listState.firstVisibleItemScrollOffset)
-    }
+    val currentPosition = { listState.positionIn(reader) }
     val initialPosition = remember(listState) { currentPosition() }
 
     LaunchedEffect(listState) {
